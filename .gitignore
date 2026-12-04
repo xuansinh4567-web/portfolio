@@ -26,3 +26,8 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+# AI agent local config
+.agents/
+.claude/
+skills-lock.json
