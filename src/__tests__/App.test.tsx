@@ -20,13 +20,13 @@ describe('Mai Xuân Sinh portfolio', () => {
     expect(document.documentElement.getAttribute('lang')).toBe('vi');
   });
 
-  it('starts in dark theme and toggles to light, remembering the choice', () => {
+  it('starts in light theme and toggles to dark, remembering the choice', () => {
     render(<App />);
-    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+    expect(document.documentElement.getAttribute('data-theme')).toBe('light');
 
     fireEvent.click(screen.getByRole('button', { name: /Toggle dark and light theme/i }));
-    expect(document.documentElement.getAttribute('data-theme')).toBe('light');
-    expect(localStorage.getItem('mxs-theme')).toBe('light');
+    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+    expect(localStorage.getItem('mxs-theme')).toBe('dark');
   });
 
   it('shows the five selected GitHub projects and excludes dropped ones', () => {

@@ -19,8 +19,6 @@ export interface ProjectMeta {
   year: string;
   size: CardSize;
   cover: CoverKind;
-  /** Accent used for glows and highlights on this project's card. */
-  accent: string;
   stack: string[];
   live?: string;
   repos: { label: string; url: string }[];
@@ -49,7 +47,6 @@ export const PROJECTS: ProjectMeta[] = [
     year: '2026',
     size: 'xl',
     cover: 'momo',
-    accent: '#ec4899',
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'Gemini API', 'Supabase', 'Vitest', 'Docker'],
     live: 'https://momo-mira-copilot.vercel.app',
     repos: [{ label: 'GitHub', url: 'https://github.com/xuansinh4567-web/-momo-mira-copilot' }],
@@ -67,7 +64,6 @@ export const PROJECTS: ProjectMeta[] = [
     year: '2026',
     size: 'lg',
     cover: 'image',
-    accent: '#22d3ee',
     stack: ['Java 17+', 'Spring Boot 4.1', 'Spring Security', 'MySQL 8 + Flyway', 'React 19', 'Gemini RAG', 'Docker + Caddy'],
     live: 'https://nexussport.duckdns.org/',
     repos: [{ label: 'GitHub', url: 'https://github.com/DinDin2312/SWP391-team-4' }],
@@ -84,7 +80,6 @@ export const PROJECTS: ProjectMeta[] = [
     year: '2026',
     size: 'md',
     cover: 'image',
-    accent: '#f472b6',
     stack: ['Java 21', 'Spring Boot 4.1', 'OpenAPI 3.0', 'PostgreSQL (Supabase)', 'Flyway', 'React 19 + TS', 'Render + Vercel'],
     live: 'https://gowithbae.vercel.app',
     repos: [
@@ -99,7 +94,6 @@ export const PROJECTS: ProjectMeta[] = [
     year: '2026',
     size: 'md',
     cover: 'radar',
-    accent: '#38bdf8',
     stack: ['TypeScript', 'Node.js 22', 'Gemini API', 'Telegram Bot API', 'GitHub Actions', 'Vitest'],
     repos: [{ label: 'GitHub', url: 'https://github.com/xuansinh4567-web/dev-tech-radar' }],
     gallery: [],
@@ -110,7 +104,6 @@ export const PROJECTS: ProjectMeta[] = [
     year: '2026',
     size: 'md',
     cover: 'image',
-    accent: '#facc15',
     stack: ['Three.js', 'WebGL / GLSL', 'GSAP', 'JavaScript', 'Vite'],
     live: 'https://van-gogh-starry-night.vercel.app',
     repos: [{ label: 'GitHub', url: 'https://github.com/xuansinh4567-web/van-gogh-starry-night' }],
@@ -133,6 +126,7 @@ export interface PortfolioContent {
     ctaWork: string;
     ctaCv: string;
     ctaGithub: string;
+    spec: { k: string; v: string }[];
   };
   stats: { value: string; label: string }[];
   about: {
@@ -193,6 +187,14 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioContent> = {
       ctaWork: 'View projects',
       ctaCv: 'Download CV',
       ctaGithub: 'GitHub',
+      spec: [
+        { k: 'Role', v: 'Software Engineer Intern' },
+        { k: 'Focus', v: 'Java Backend · Full-Stack' },
+        { k: 'Core', v: 'Java, Spring Boot, TypeScript, React' },
+        { k: 'Data', v: 'PostgreSQL, MySQL, Flyway' },
+        { k: 'School', v: 'FPT University HCMC, 2024–2028' },
+        { k: 'Based in', v: 'Ho Chi Minh City, Vietnam' },
+      ],
     },
     stats: [
       { value: '3.30/4.0', label: 'GPA · Consecutive honor student' },
@@ -506,6 +508,14 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioContent> = {
       ctaWork: 'Xem dự án',
       ctaCv: 'Tải CV',
       ctaGithub: 'GitHub',
+      spec: [
+        { k: 'Vị trí', v: 'Thực tập Kỹ sư Phần mềm' },
+        { k: 'Hướng', v: 'Java Backend · Full-Stack' },
+        { k: 'Cốt lõi', v: 'Java, Spring Boot, TypeScript, React' },
+        { k: 'Dữ liệu', v: 'PostgreSQL, MySQL, Flyway' },
+        { k: 'Trường', v: 'Đại học FPT TP.HCM, 2024–2028' },
+        { k: 'Nơi ở', v: 'TP. Hồ Chí Minh, Việt Nam' },
+      ],
     },
     stats: [
       { value: '3.30/4.0', label: 'GPA · Sinh viên giỏi liên tiếp' },

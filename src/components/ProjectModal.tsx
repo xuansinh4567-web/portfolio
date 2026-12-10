@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Github, Globe, X } from 'lucide-react';
-import type { CSSProperties } from 'react';
 import type { PortfolioContent, ProjectCopy, ProjectMeta } from '../data/portfolio';
 import { RadarCover } from './ProjectCovers';
 
@@ -41,7 +40,6 @@ export function ProjectModal({ project, copy, labels, onClose }: ProjectModalPro
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-title"
-        style={{ '--accent-p': project.accent } as CSSProperties}
         onClick={(e) => e.stopPropagation()}
       >
         <button ref={closeRef} type="button" className="icon-btn modal-close" onClick={onClose} aria-label={labels.close}>
@@ -65,7 +63,7 @@ export function ProjectModal({ project, copy, labels, onClose }: ProjectModalPro
               </a>
             )}
             {project.repos.map((r) => (
-              <a key={r.url} href={r.url} target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-sm">
+              <a key={r.url} href={r.url} target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-sm">
                 <Github size={15} />
                 {r.label}
               </a>

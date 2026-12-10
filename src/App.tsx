@@ -1,24 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import {
-  Award,
-  Brain,
-  Check,
-  Code2,
-  Copy,
-  Database,
-  Download,
-  Github,
-  GraduationCap,
-  Languages,
-  Layout,
-  Mail,
-  MapPin,
-  Server,
-  ShieldCheck,
-  Sparkles,
-  Users,
-  Workflow,
-} from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Download, Github, Mail } from 'lucide-react';
 import {
   CV_FILENAME,
   CV_URL,
@@ -31,12 +12,9 @@ import {
 } from './data/portfolio';
 import { Nav } from './components/Nav';
 import { Hero } from './components/Hero';
-import { ProjectCard, trackSpotlight } from './components/ProjectCard';
+import { ProjectCard } from './components/ProjectCard';
 import { ProjectModal } from './components/ProjectModal';
 import { useReveal } from './hooks/useReveal';
-
-const ABOUT_ICONS = [Code2, Workflow, Users, Sparkles];
-const STACK_ICONS = [Server, Layout, Database, Brain, ShieldCheck];
 
 function readPref<T extends string>(key: string, allowed: readonly T[], fallback: T): T {
   try {
@@ -47,9 +25,24 @@ function readPref<T extends string>(key: string, allowed: readonly T[], fallback
   }
 }
 
+function SectionHead({ num, eyebrow, title, sub }: { num: string; eyebrow: string; title: string; sub?: string }) {
+  return (
+    <div className="section-head reveal" data-reveal>
+      <div className="section-label">
+        <span>{num}</span>
+        <span>{eyebrow}</span>
+      </div>
+      <div>
+        <h2 className="section-title">{title}</h2>
+        {sub && <p className="section-sub">{sub}</p>}
+      </div>
+    </div>
+  );
+}
+
 export function App() {
   const [locale, setLocale] = useState<Locale>(() => readPref('mxs-locale', ['en', 'vi'] as const, 'en'));
-  const [theme, setTheme] = useState<Theme>(() => readPref('mxs-theme', ['dark', 'light'] as const, 'dark'));
+  const [theme, setTheme] = useState<Theme>(() => readPref('mxs-theme', ['light', 'dark'] as const, 'light'));
   const [openSlug, setOpenSlug] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
@@ -93,28 +86,20 @@ export function App() {
         {/* ABOUT */}
         <section id="about" className="section">
           <div className="container">
-            <div className="section-head reveal" data-reveal>
-              <span className="eyebrow">{t.about.eyebrow}</span>
-              <h2 className="section-title">{t.about.title}</h2>
-            </div>
-            <div className="about-grid">
-              {t.about.cards.map((c, i) => {
-                const Icon = ABOUT_ICONS[i % ABOUT_ICONS.length];
-                return (
-                  <article key={c.title} className="card spotlight about-card reveal" data-reveal onMouseMove={trackSpotlight}>
-                    <div className="icon-chip">
-                      <Icon size={20} />
-                    </div>
-                    <h3>{c.title}</h3>
-                    <p>{c.body}</p>
-                    <ul className="tags">
-                      {c.tags.map((tag) => (
-                        <li key={tag}>{tag}</li>
-                      ))}
-                    </ul>
-                  </article>
-                );
-              })}
+            <SectionHead num="01" eyebrow={t.about.eyebrow} title={t.about.title} />
+            <div className="grid-lines-4">
+              {t.about.cards.map((c, i) => (
+                <article key={c.title} className="cell about-cell reveal" data-reveal>
+                  <span className="cell-num">{String(i + 1).padStart(2, '0')}</span>
+                  <h3>{c.title}</h3>
+                  <p>{c.body}</p>
+                  <ul className="tags">
+                    {c.tags.map((tag) => (
+                      <li key={tag}>{tag}</li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -122,16 +107,13 @@ export function App() {
         {/* PROJECTS */}
         <section id="work" className="section">
           <div className="container">
-            <div className="section-head reveal" data-reveal>
-              <span className="eyebrow">{t.work.eyebrow}</span>
-              <h2 className="section-title">{t.work.title}</h2>
-              <p className="section-sub">{t.work.subtitle}</p>
-            </div>
+            <SectionHead num="02" eyebrow={t.work.eyebrow} title={t.work.title} sub={t.work.subtitle} />
             <div className="bento">
-              {PROJECTS.map((p) => (
+              {PROJECTS.map((p, i) => (
                 <ProjectCard
                   key={p.slug}
                   project={p}
+                  index={i}
                   copy={t.projects[p.slug]}
                   labels={t.work}
                   onOpen={() => setOpenSlug(p.slug)}
@@ -144,32 +126,22 @@ export function App() {
         {/* STACK */}
         <section id="stack" className="section">
           <div className="container">
-            <div className="section-head reveal" data-reveal>
-              <span className="eyebrow">{t.stack.eyebrow}</span>
-              <h2 className="section-title">{t.stack.title}</h2>
-            </div>
-            <div className="stack-grid">
-              {t.stack.groups.map((g, i) => {
-                const Icon = STACK_ICONS[i % STACK_ICONS.length];
-                return (
-                  <article key={g.title} className="card spotlight stack-card reveal" data-reveal onMouseMove={trackSpotlight}>
-                    <div className="stack-head">
-                      <div className="icon-chip">
-                        <Icon size={20} />
-                      </div>
-                      <div>
-                        <h3>{g.title}</h3>
-                        <span className="stack-note">{g.note}</span>
-                      </div>
-                    </div>
-                    <ul className="tags tags-lg">
-                      {g.items.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </article>
-                );
-              })}
+            <SectionHead num="03" eyebrow={t.stack.eyebrow} title={t.stack.title} />
+            <div className="stack-table">
+              {t.stack.groups.map((g, i) => (
+                <div key={g.title} className="stack-row reveal" data-reveal>
+                  <span className="cell-num">{String(i + 1).padStart(2, '0')}</span>
+                  <div className="stack-cat">
+                    <h3>{g.title}</h3>
+                    <span>{g.note}</span>
+                  </div>
+                  <ul className="tags tags-lg">
+                    {g.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -177,15 +149,9 @@ export function App() {
         {/* EDUCATION */}
         <section id="journey" className="section">
           <div className="container">
-            <div className="section-head reveal" data-reveal>
-              <span className="eyebrow">{t.journey.eyebrow}</span>
-              <h2 className="section-title">{t.journey.title}</h2>
-            </div>
+            <SectionHead num="04" eyebrow={t.journey.eyebrow} title={t.journey.title} />
             <div className="journey-grid">
-              <article className="card spotlight edu-card reveal" data-reveal onMouseMove={trackSpotlight}>
-                <div className="icon-chip">
-                  <GraduationCap size={20} />
-                </div>
+              <article className="cell edu-cell reveal" data-reveal>
                 <h3>{t.journey.eduTitle}</h3>
                 <div className="edu-meta">{t.journey.eduMeta}</div>
                 <ul className="check-list">
@@ -196,69 +162,65 @@ export function App() {
                     </li>
                   ))}
                 </ul>
-                <div className="edu-lang">
-                  <Languages size={16} />
-                  <span>
-                    <strong>{t.journey.langTitle}:</strong> {t.journey.langs}
-                  </span>
-                </div>
+                <p className="edu-lang">
+                  <strong>{t.journey.langTitle}</strong>
+                  {t.journey.langs}
+                </p>
               </article>
-              <article className="card spotlight cert-card reveal" data-reveal onMouseMove={trackSpotlight}>
-                <div className="icon-chip">
-                  <Award size={20} />
-                </div>
+              <article className="cell cert-cell reveal" data-reveal>
                 <h3>{t.journey.certsTitle}</h3>
-                <ul className="cert-list">
+                <ol className="cert-list">
                   {t.journey.certs.map((c) => (
                     <li key={c.title}>
                       <span>{c.title}</span>
                       <small>{c.issuer}</small>
                     </li>
                   ))}
-                </ul>
+                </ol>
               </article>
             </div>
           </div>
         </section>
 
         {/* CONTACT */}
-        <section id="contact" className="section">
+        <section id="contact" className="contact">
           <div className="container">
-            <div className="contact-card reveal" data-reveal>
-              <div className="contact-glow" aria-hidden="true" />
-              <span className="eyebrow">{t.contact.eyebrow}</span>
-              <h2 className="contact-title">{t.contact.title}</h2>
-              <p className="contact-body">{t.contact.body}</p>
-
-              <div className="email-row">
-                <a href={`mailto:${EMAIL}`} className="email-link">
-                  {EMAIL}
-                </a>
-                <button type="button" className="icon-btn" onClick={copyEmail} aria-label={t.contact.copy}>
-                  {copied ? <Check size={17} /> : <Copy size={17} />}
-                </button>
-                <span className={`copied-toast ${copied ? 'show' : ''}`} role="status">
-                  {copied ? t.contact.copied : ''}
-                </span>
+            <div className="contact-grid">
+              <div>
+                <div className="section-label on-accent">
+                  <span>05</span>
+                  <span>{t.contact.eyebrow}</span>
+                </div>
+                <h2 className="contact-title">{t.contact.title}</h2>
+                <p className="contact-body">{t.contact.body}</p>
               </div>
 
-              <div className="hero-actions center">
-                <a href={`mailto:${EMAIL}`} className="btn btn-primary">
-                  <Mail size={16} />
-                  {t.contact.email}
-                </a>
-                <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
-                  <Github size={16} />
-                  github.com/xuansinh4567-web
-                </a>
-                <a href={CV_URL} download={CV_FILENAME} className="btn btn-ghost">
-                  <Download size={16} />
-                  {t.nav.cv}
-                </a>
-              </div>
-              <div className="contact-loc">
-                <MapPin size={15} />
-                {t.contact.location}
+              <div className="contact-side">
+                <div className="email-row">
+                  <a href={`mailto:${EMAIL}`} className="email-link">
+                    {EMAIL}
+                    <ArrowUpRight size={22} />
+                  </a>
+                  <button type="button" className="copy-btn" onClick={copyEmail} aria-label={t.contact.copy}>
+                    {copied ? <Check size={16} /> : <Copy size={16} />}
+                    <span role="status">{copied ? t.contact.copied : t.contact.copy}</span>
+                  </button>
+                </div>
+                <div className="contact-actions">
+                  <a href={`mailto:${EMAIL}`} className="btn btn-ink">
+                    <Mail size={16} />
+                    {t.contact.email}
+                  </a>
+                  <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="btn btn-ink-outline">
+                    <Github size={16} />
+                    GitHub
+                  </a>
+                  <a href={CV_URL} download={CV_FILENAME} className="btn btn-ink-outline">
+                    <Download size={16} />
+                    {t.nav.cv}
+                  </a>
+                </div>
+                <div className="contact-loc">{t.contact.location}</div>
               </div>
             </div>
           </div>
