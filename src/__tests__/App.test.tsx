@@ -1,94 +1,74 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen, within } from '@testing-library/react';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { App } from '../App';
 
-describe('Mai Xuân Sinh Portfolio V4', () => {
-  afterEach(() => {
-    vi.useRealTimers();
+describe('Mai Xuân Sinh portfolio', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    document.body.style.overflow = '';
   });
 
-  it('renders English content by default and switches cleanly to Vietnamese', () => {
+  it('renders English by default and switches to Vietnamese', () => {
     render(<App />);
-    expect(screen.getByText(/JAVA DEVELOPER INTERN · HO CHI MINH CITY/i)).toBeInTheDocument();
-    expect(screen.getByText(/Problems Solved, Role & Lessons Learned/i)).toBeInTheDocument();
+    expect(screen.getByText(/Java Backend & Full-Stack Developer/i)).toBeInTheDocument();
+    expect(screen.getByText(/Projects I built and shipped/i)).toBeInTheDocument();
 
-    const langBtn = screen.getByRole('button', {
-      name: /Switch language between English and Vietnamese/i,
-    });
-    fireEvent.click(langBtn);
+    fireEvent.click(screen.getByRole('button', { name: /Switch language between English and Vietnamese/i }));
 
-    expect(screen.getByText(/THỰC TẬP SINH JAVA BACKEND/i)).toBeInTheDocument();
-    expect(screen.getByText(/Bài Toán Đặt Ra, Vai Trò & Bài Học Đúc Kết/i)).toBeInTheDocument();
+    expect(screen.getByText(/Lập trình viên Java Backend & Full-Stack/i)).toBeInTheDocument();
+    expect(screen.getByText(/Những sản phẩm mình đã xây dựng/i)).toBeInTheDocument();
+    expect(document.documentElement.getAttribute('lang')).toBe('vi');
   });
 
-  it('autoplays coder and chatbot dialogue without manual refresh or [1/4] counter', () => {
-    vi.useFakeTimers();
-    const { container } = render(<App />);
-
-    // No manual counter or refresh button in bubbles
-    expect(container.textContent).not.toContain('[1/4]');
-    expect(container.textContent).not.toContain('↻');
-
-    // Starts with Sinh (coder) speaking
-    const transcript = screen.getByTestId('dialogue-transcript');
-    expect(transcript.textContent).toMatch(/Sinh:.*Yoga at 7 PM/i);
-
-    // Advance timers past typing + hold duration so Nexus AI replies automatically
-    act(() => {
-      vi.advanceTimersByTime(6000);
-    });
-    expect(transcript.textContent).toMatch(/Nexus AI:.*Checking Coach/i);
-  });
-
-  it('toggles bold tier selection when clicking a pyramid tag below', () => {
-    const { container } = render(<App />);
-    const tierBtn = screen.getByRole('button', { name: /01 · SQL Schema & Flyway/i });
-    expect(tierBtn).toHaveAttribute('aria-pressed', 'false');
-
-    fireEvent.click(tierBtn);
-    expect(tierBtn).toHaveAttribute('aria-pressed', 'true');
-    expect(container.querySelector('.pyramid-legend')).toHaveClass('has-selection');
-
-    fireEvent.click(tierBtn);
-    expect(tierBtn).toHaveAttribute('aria-pressed', 'false');
-    expect(container.querySelector('.pyramid-legend')).not.toHaveClass('has-selection');
-  });
-
-  it('toggles light and dark editorial themes', () => {
+  it('starts in dark theme and toggles to light, remembering the choice', () => {
     render(<App />);
-    expect(document.documentElement.getAttribute('data-theme')).toBe('light');
-
-    const themeBtn = screen.getByRole('button', { name: /Toggle dark and light theme/i });
-    fireEvent.click(themeBtn);
     expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+
+    fireEvent.click(screen.getByRole('button', { name: /Toggle dark and light theme/i }));
+    expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+    expect(localStorage.getItem('mxs-theme')).toBe('light');
   });
 
-  it('opens screenshot lightbox on click and closes on Escape', () => {
-    render(<App />);
-    const galleryFrames = screen.getAllByRole('button', { name: /CLICK SCREENSHOT TO ENLARGE/i });
-    fireEvent.click(galleryFrames[0]);
+  it('shows the five selected GitHub projects and excludes dropped ones', () => {
+    const { container } = render(<App />);
+    for (const title of ['MoMo MIRA', 'Nexus Sports Center', 'GoWithBae', 'Dev Tech Radar', 'Van Gogh: Starry Night']) {
+      expect(screen.getByRole('heading', { level: 3, name: title })).toBeInTheDocument();
+    }
+    const text = container.textContent ?? '';
+    expect(text).not.toContain('StudyFlow');
+    expect(text).not.toContain('EquiFlow');
+  });
 
-    expect(screen.getByRole('dialog')).toBeInTheDocument();
+  it('opens a case study dialog, navigates screenshots and closes on Escape', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: /Case study: MoMo MIRA/i }));
+
+    const dialog = screen.getByRole('dialog');
+    expect(within(dialog).getByRole('heading', { level: 2, name: 'MoMo MIRA' })).toBeInTheDocument();
+    expect(within(dialog).getByText(/Engineering decisions/i)).toBeInTheDocument();
+    expect(document.body.style.overflow).toBe('hidden');
+
+    const tabs = within(dialog).getAllByRole('tab');
+    expect(tabs[0]).toHaveAttribute('aria-selected', 'true');
+    fireEvent.click(within(dialog).getByRole('button', { name: /Next screenshot/i }));
+    expect(tabs[1]).toHaveAttribute('aria-selected', 'true');
+
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(document.body.style.overflow).toBe('');
   });
 
-  it('enforces privacy (hides phone number), clean repo URLs, and excludes unrelated projects', () => {
+  it('keeps personal data private and links are clean', () => {
     const { container } = render(<App />);
-    const fullText = container.textContent || '';
-
-    expect(fullText).not.toContain('0775882797');
-    expect(fullText).not.toContain('EquiFlow');
-    expect(fullText).not.toContain('TMEC');
-    expect(fullText).not.toContain('StudyHub');
-    expect(fullText.toLowerCase()).not.toContain('commit');
-    expect(fullText).not.toContain('270+');
-    expect(fullText).not.toContain('280+');
+    const text = container.textContent ?? '';
+    expect(text).not.toContain('0775882797');
+    expect(text.toLowerCase()).not.toContain('commit');
 
     const anchors = Array.from(container.querySelectorAll('a[href^="https://github.com/"]'));
-    expect(anchors.length).toBeGreaterThanOrEqual(3);
+    expect(anchors.length).toBeGreaterThanOrEqual(6);
     anchors.forEach((a) => {
       expect(a.getAttribute('href')?.endsWith('.git')).toBe(false);
+      expect(a.getAttribute('rel')).toContain('noopener');
     });
   });
 });

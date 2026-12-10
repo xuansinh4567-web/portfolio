@@ -1,22 +1,25 @@
-# Mai Xuân Sinh — Developer Portfolio (V4)
+# Mai Xuân Sinh — Developer Portfolio (V5)
 
-Personal portfolio built with **React 19, TypeScript, Vite, and Three.js** featuring:
-- **Interactive 3D Coder & 5-Tier Engineering Pyramid** (drag to rotate, click speech bubble to cycle notes, click pyramid tiers to inspect).
-- **Bilingual Support (`EN / VI`)** and **Paper Light / Ink Dark** sharp architectural editorial themes (`0px` border radius).
-- **Deep-Dive Case Studies** (*Nexus Sports Center* & *Go With Bae*) with real UI screenshots, full-screen Lightbox, and structured *Problem → Role → Solution → Takeaways* breakdowns.
-- **Privacy-Safe Downloadable CV (`public/Mai_Xuan_Sinh_CV.pdf`)** with personal phone number omitted.
+Live: **https://xuansinh-portfolio.web.app**
 
-## Run Locally
+Personal portfolio built with **React 19, TypeScript and Vite**:
+
+- **Dark tech + bento grid** design with light mode, scroll reveals and cursor spotlight cards.
+- **Bilingual (EN / VI)**, with language and theme remembered between visits.
+- **Projects synced with GitHub**: MoMo MIRA, Nexus Sports Center, GoWithBae, Dev Tech Radar and Van Gogh: Starry Night, each with a case-study dialog (problem → build → engineering decisions → lessons), screenshot gallery, live demo and repo links.
+- **Downloadable CV** (`public/Mai_Xuan_Sinh_CV.pdf`).
+
+All content lives in [`src/data/portfolio.ts`](src/data/portfolio.ts).
+
+## Run locally
 
 ```bash
 npm install
-npm run dev
+npm run dev     # http://localhost:5177
+npm test
+npm run build
 ```
 
-Open **http://localhost:5177** in any browser.
+## Deploy
 
-## Deploy to Vercel (Free, No Sleep)
-
-1. Push this `mai-xuan-sinh-portfolio` folder as a new GitHub repository under `xuansinh4567-web`.
-2. Import the repository on [Vercel](https://vercel.com) (Framework Preset: **Vite**).
-3. Click **Deploy** — `vercel.json` is preconfigured.
+Every push to `main` builds and deploys to Firebase Hosting through GitHub Actions (`.github/workflows/firebase-hosting-merge.yml`).

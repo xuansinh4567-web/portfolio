@@ -1,653 +1,805 @@
 export type Locale = 'en' | 'vi';
 export type Theme = 'light' | 'dark';
 
-export interface DialogueLine {
-  who: 'coder' | 'bot';
-  text: string;
-}
+export const EMAIL = 'xuansinh4567@gmail.com';
+export const GITHUB_URL = 'https://github.com/xuansinh4567-web';
+export const CV_URL = '/Mai_Xuan_Sinh_CV.pdf';
+export const CV_FILENAME = 'Mai_Xuan_Sinh_CV.pdf';
 
-export interface PyramidTier {
-  num: string;
-  label: string;
-  short: string;
-}
+/* ------------------------------------------------------------------ */
+/* Projects: language-neutral metadata + per-locale copy               */
+/* ------------------------------------------------------------------ */
 
-export interface ScreenshotItem {
-  src: string;
-  label: string;
-  caption: string;
+export type CoverKind = 'momo' | 'image' | 'radar';
+export type CardSize = 'xl' | 'lg' | 'md';
+
+export interface ProjectMeta {
+  slug: string;
+  title: string;
+  year: string;
+  size: CardSize;
+  cover: CoverKind;
+  /** Accent used for glows and highlights on this project's card. */
+  accent: string;
+  stack: string[];
+  live?: string;
+  repos: { label: string; url: string }[];
+  gallery: { src: string; portrait?: boolean }[];
 }
 
 export interface StoryBlock {
-  code: string;
   heading: string;
   points: string[];
 }
 
-export interface ProjectCaseStudy {
-  index: string;
-  slug: string;
-  title: string;
-  roleBadge: string;
-  subtitle: string;
-  stack: string[];
-  repos: { label: string; url: string }[];
-  screenshots: ScreenshotItem[];
+export interface ProjectCopy {
+  tagline: string;
+  context: string;
+  role: string;
+  summary: string;
+  metrics: { value: string; label: string }[];
+  captions: string[];
   story: StoryBlock[];
 }
 
+export const PROJECTS: ProjectMeta[] = [
+  {
+    slug: 'momo-mira',
+    title: 'MoMo MIRA',
+    year: '2026',
+    size: 'xl',
+    cover: 'momo',
+    accent: '#ec4899',
+    stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'Gemini API', 'Supabase', 'Vitest', 'Docker'],
+    live: 'https://momo-mira-copilot.vercel.app',
+    repos: [{ label: 'GitHub', url: 'https://github.com/xuansinh4567-web/-momo-mira-copilot' }],
+    gallery: [
+      { src: '/images/momo-landing.jpg' },
+      { src: '/images/momo-confirm-police.jpg', portrait: true },
+      { src: '/images/momo-cooling.jpg', portrait: true },
+      { src: '/images/momo-confirm-safe.jpg', portrait: true },
+      { src: '/images/momo-admin.jpg' },
+    ],
+  },
+  {
+    slug: 'nexus-sports-center',
+    title: 'Nexus Sports Center',
+    year: '2026',
+    size: 'lg',
+    cover: 'image',
+    accent: '#22d3ee',
+    stack: ['Java 17+', 'Spring Boot 4.1', 'Spring Security', 'MySQL 8 + Flyway', 'React 19', 'Gemini RAG', 'Docker + Caddy'],
+    live: 'https://nexussport.duckdns.org/',
+    repos: [{ label: 'GitHub', url: 'https://github.com/DinDin2312/SWP391-team-4' }],
+    gallery: [
+      { src: '/images/sports-ai-rag.jpg' },
+      { src: '/images/sports-checkin.jpg' },
+      { src: '/images/sports-qr.jpg' },
+      { src: '/images/sports-hero.jpg' },
+    ],
+  },
+  {
+    slug: 'go-with-bae',
+    title: 'GoWithBae',
+    year: '2026',
+    size: 'md',
+    cover: 'image',
+    accent: '#f472b6',
+    stack: ['Java 21', 'Spring Boot 4.1', 'OpenAPI 3.0', 'PostgreSQL (Supabase)', 'Flyway', 'React 19 + TS', 'Render + Vercel'],
+    live: 'https://gowithbae.vercel.app',
+    repos: [
+      { label: 'Backend', url: 'https://github.com/michaeltran8386/gowithbae-be' },
+      { label: 'Frontend', url: 'https://github.com/michaeltran8386/gowithbae-fe' },
+    ],
+    gallery: [{ src: '/images/gowithbae-discover.jpg' }],
+  },
+  {
+    slug: 'dev-tech-radar',
+    title: 'Dev Tech Radar',
+    year: '2026',
+    size: 'md',
+    cover: 'radar',
+    accent: '#38bdf8',
+    stack: ['TypeScript', 'Node.js 22', 'Gemini API', 'Telegram Bot API', 'GitHub Actions', 'Vitest'],
+    repos: [{ label: 'GitHub', url: 'https://github.com/xuansinh4567-web/dev-tech-radar' }],
+    gallery: [],
+  },
+  {
+    slug: 'van-gogh-starry-night',
+    title: 'Van Gogh: Starry Night',
+    year: '2026',
+    size: 'md',
+    cover: 'image',
+    accent: '#facc15',
+    stack: ['Three.js', 'WebGL / GLSL', 'GSAP', 'JavaScript', 'Vite'],
+    live: 'https://van-gogh-starry-night.vercel.app',
+    repos: [{ label: 'GitHub', url: 'https://github.com/xuansinh4567-web/van-gogh-starry-night' }],
+    gallery: [{ src: '/images/vangogh-hero.jpg' }, { src: '/images/vangogh-gallery.jpg' }],
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Localised page copy                                                 */
+/* ------------------------------------------------------------------ */
+
 export interface PortfolioContent {
-  nav: {
-    about: string;
-    work: string;
-    stack: string;
-    contact: string;
-    downloadCv: string;
-  };
+  nav: { about: string; work: string; stack: string; contact: string; cv: string };
   hero: {
-    kicker: string;
+    status: string;
+    greeting: string;
     name: string;
-    headline: string;
+    role: string;
     summary: string;
-    meta: string;
-    ctaPrimary: string;
+    ctaWork: string;
     ctaCv: string;
     ctaGithub: string;
-    sceneHint: string;
-    coderName: string;
-    botName: string;
-    dialogue: DialogueLine[];
-    pyramidTiers: PyramidTier[];
   };
-  metrics: { value: string; suffix?: string; label: string }[];
+  stats: { value: string; label: string }[];
   about: {
-    sectionCode: string;
+    eyebrow: string;
+    title: string;
+    cards: { title: string; body: string; tags: string[] }[];
+  };
+  work: {
+    eyebrow: string;
     title: string;
     subtitle: string;
-    pillars: { num: string; title: string; body: string; highlight: string }[];
+    featured: string;
+    caseStudy: string;
+    live: string;
+    close: string;
+    stackLabel: string;
+    galleryLabel: string;
   };
-  workHeader: {
-    sectionCode: string;
+  projects: Record<string, ProjectCopy>;
+  stack: {
+    eyebrow: string;
     title: string;
-    subtitle: string;
-    galleryHint: string;
+    groups: { title: string; note: string; items: string[] }[];
   };
-  projects: ProjectCaseStudy[];
-  stackSection: {
-    sectionCode: string;
+  journey: {
+    eyebrow: string;
     title: string;
-    subtitle: string;
-    rows: { code: string; category: string; items: string[]; badge: string }[];
-  };
-  credentials: {
-    sectionCode: string;
     eduTitle: string;
     eduMeta: string;
     honors: string[];
-    certsHeading: string;
+    certsTitle: string;
     certs: { title: string; issuer: string }[];
-    contactHeading: string;
-    availability: string;
-    location: string;
-    copyHint: string;
-    copiedLabel: string;
-    sendEmail: string;
+    langTitle: string;
+    langs: string;
   };
+  contact: {
+    eyebrow: string;
+    title: string;
+    body: string;
+    copy: string;
+    copied: string;
+    email: string;
+    location: string;
+  };
+  footer: string;
 }
 
 export const PORTFOLIO_DATA: Record<Locale, PortfolioContent> = {
   en: {
-    nav: {
-      about: '01. Profile',
-      work: '02. Case Studies',
-      stack: '03. Stack',
-      contact: '04. Contact',
-      downloadCv: '↓ CV.PDF',
-    },
+    nav: { about: 'About', work: 'Projects', stack: 'Stack', contact: 'Contact', cv: 'Download CV' },
     hero: {
-      kicker: 'JAVA DEVELOPER INTERN · HO CHI MINH CITY',
-      name: 'Mai Xuân Sinh.',
-      headline: 'Clean Java Backends, Solid Schemas & Practical AI.',
+      status: 'Open to Software Engineer Internships · 2026',
+      greeting: "Hi, I'm",
+      name: 'Mai Xuân Sinh',
+      role: 'Java Backend & Full-Stack Developer',
       summary:
-        'Software Engineering student at FPT University focused on Core Java, OOP, Spring Boot, and turning messy real-world workflows into reliable web systems.',
-      meta: 'FPT UNIVERSITY (2024–2028) · GPA 3.30/4.0 · CONSECUTIVE HONOR STUDENT',
-      ctaPrimary: 'EXPLORE CASE STUDIES ↓',
-      ctaCv: '↓ DOWNLOAD CV (PDF)',
-      ctaGithub: 'GITHUB PROFILE ↗',
-      sceneHint: 'DRAG TO ROTATE · CLICK A TIER TO INSPECT',
-      coderName: 'Sinh',
-      botName: 'Nexus AI',
-      dialogue: [
-        { who: 'coder', text: 'Nexus, a member wants Yoga at 7 PM in Room P102. Can I book it?' },
-        { who: 'bot', text: 'Checking Coach × Room × Member… Coach Minh already teaches then. Conflict blocked.' },
-        { who: 'coder', text: 'Good catch. Offer the next free slot and lock all three.' },
-        { who: 'bot', text: '8 PM is free. Booked — voucher applied once, duplicate checkout prevented ✓' },
-        { who: 'coder', text: 'Before I open the PR, run JUnit and SonarQube.' },
-        { who: 'bot', text: 'All tests green. Quality gate passed, no critical issues.' },
-        { who: 'coder', text: 'What if a member asks about the refund policy?' },
-        { who: 'bot', text: 'I search the club docs with Vector RAG and cite the source. No guessing.' },
-        { who: 'coder', text: 'Perfect. Migrate with Flyway and ship it.' },
-        { who: 'bot', text: 'Schema migrated, deployed. See you next sprint, Sinh!' },
-      ],
-      pyramidTiers: [
-        { num: '01', label: 'SQL Schema & Flyway', short: 'SQL · FLYWAY' },
-        { num: '02', label: 'Core Java & Clean OOP', short: 'JAVA · OOP' },
-        { num: '03', label: 'Spring Boot & JWT API', short: 'SPRING BOOT' },
-        { num: '04', label: 'JUnit & SonarQube QA', short: 'JUNIT · SONAR' },
-        { num: '05', label: 'Vector RAG & Cloud', short: 'RAG · CLOUD' },
-      ],
+        'Software Engineering student at FPT University HCMC. I turn messy real-world workflows into reliable web systems: clean Spring Boot & TypeScript APIs, solid relational schemas, and practical AI with safe fallbacks.',
+      ctaWork: 'View projects',
+      ctaCv: 'Download CV',
+      ctaGithub: 'GitHub',
     },
-    metrics: [
-      { value: '3.30', suffix: '/4.0', label: 'Cumulative GPA · Honor Student' },
-      { value: '02', label: 'End-to-End Systems · Java & React' },
-      { value: 'Grade A', label: 'OOP Programming Modules' },
-      { value: '03', label: 'Verified Specializations' },
+    stats: [
+      { value: '3.30/4.0', label: 'GPA · Consecutive honor student' },
+      { value: '5', label: 'Shipped projects · 4 live demos' },
+      { value: '≥95%', label: 'CI test-coverage gate (Nexus)' },
+      { value: '3', label: 'Completed specializations' },
     ],
     about: {
-      sectionCode: 'SECTION 01 // WHO I AM & HOW I WORK',
-      title: 'Backend-First Mindset, Full-Stack Ownership.',
-      subtitle: 'Short, honest snapshot of my role, engineering habits, and team experience.',
-      pillars: [
+      eyebrow: 'About me',
+      title: 'Backend-first mindset, full-stack ownership.',
+      cards: [
         {
-          num: '01',
-          title: 'Who I Am',
-          body: 'A Software Engineering undergraduate at FPT University HCMC (2024–2028) with a strong foundation in Object-Oriented Programming, Data Structures, and relational database modeling.',
-          highlight: 'Consecutive Honor Student · A in OOP',
+          title: 'Who I am',
+          body: 'An FPT University Software Engineering undergraduate (2024–2028) with strong OOP, data-structure and relational-modelling foundations, now building across Java and TypeScript.',
+          tags: ['Honor student', 'Grade A in OOP'],
         },
         {
-          num: '02',
-          title: 'How I Engineer',
-          body: 'I structure services with clear layered boundaries (Controller → Service → Repository), versioned Flyway SQL migrations, strict RBAC security, and static analysis.',
-          highlight: 'JUnit 5 · SonarQube · SpotBugs · Snyk',
+          title: 'How I engineer',
+          body: 'Layered services (Controller → Service → Repository), contract-first APIs with OpenAPI, versioned Flyway migrations, role-based security and automated quality gates.',
+          tags: ['OpenAPI', 'Flyway', 'RBAC', 'CI gates'],
         },
         {
-          num: '03',
-          title: 'Team Experience',
-          body: 'Working in 4-member agile teams, I owned payment edge cases, QR check-in workflows, OpenAPI 3.0 contracts, and cloud deployments on Supabase & Render.',
-          highlight: 'Git PR Workflow · Code Review · Cloud Ops',
+          title: 'Team experience',
+          body: 'Shipped with 3–4 person teams through Git PR workflows and code review: payments, QR check-in, contract-first integration, cloud deployment and a fintech contest entry.',
+          tags: ['Agile', 'Code review', 'Cloud ops'],
+        },
+        {
+          title: 'Practical AI',
+          body: 'I use LLMs where they help and keep decisions deterministic: Vector RAG grounded on real docs, structured Gemini output, guardrails and rule-based fallbacks.',
+          tags: ['Vector RAG', 'Gemini', 'Guardrails'],
         },
       ],
     },
-    workHeader: {
-      sectionCode: 'SECTION 02 // REAL-WORLD CASE STUDIES',
-      title: 'Problems Solved, Role & Lessons Learned.',
-      subtitle: 'Click any screenshot to inspect full screen.',
-      galleryHint: 'CLICK SCREENSHOT TO ENLARGE ↗',
+    work: {
+      eyebrow: 'Selected work',
+      title: 'Projects I built and shipped.',
+      subtitle: 'Open any card for the full case study: the problem, what was built, the engineering decisions and what I learned.',
+      featured: 'Featured',
+      caseStudy: 'Case study',
+      live: 'Live demo',
+      close: 'Close',
+      stackLabel: 'Tech stack',
+      galleryLabel: 'Screenshots',
     },
-    projects: [
-      {
-        index: '01',
-        slug: 'nexus-sports-center',
-        title: 'Nexus Sports Center',
-        roleBadge: 'FULL-STACK DEVELOPER · CORE WORKFLOWS OWNER · TEAM OF 4',
-        subtitle:
-          '360° operations platform connecting Members, Coaches, Receptionists, and Center Managers with online payment gateways, QR check-in, and an Agentic RAG AI assistant.',
-        stack: [
-          'Java 17/21',
-          'Spring Boot 3',
-          'Spring Security + JWT',
-          'MySQL 8.4 + Flyway',
-          'Vector RAG + Gemini',
-          'VietQR / VNPay / MoMo',
-          'React 19 + Redux',
+    projects: {
+      'momo-mira': {
+        tagline: 'AI payment co-pilot & anti-scam shield',
+        context: 'MoMo Tech Contest 2026 · Team VeryHuman (3 members)',
+        role: 'Full-Stack Developer',
+        summary:
+          'A dual-surface fintech workspace: a wallet (/app) that checks the recipient and warns about scams within 10 seconds before the Confirm button, plus a Fraud/SecOps console (/admin) synced with it in real time.',
+        metrics: [
+          { value: '<10s', label: 'Pre-transfer risk check' },
+          { value: '0%', label: 'False alarms on 150 legit transfers' },
+          { value: '103', label: 'Automated tests · 300 risk scenarios' },
         ],
-        repos: [
-          { label: 'GITHUB REPOSITORY ↗', url: 'https://github.com/DinDin2312/SWP391-team-4' },
-        ],
-        screenshots: [
-          {
-            src: '/images/sports-ai-rag.jpg',
-            label: 'Nexus AI (RAG) & Class Booking',
-            caption: 'Agentic RAG assistant citing policy docs and offering direct class enrollment inside chat.',
-          },
-          {
-            src: '/images/sports-checkin.jpg',
-            label: 'Receptionist Check-in Desk',
-            caption: 'Real-time facility attendance dashboard & instant member package verification.',
-          },
-          {
-            src: '/images/sports-qr.jpg',
-            label: 'Member QR Pass Scanner',
-            caption: 'Webcam / QR image pass verification and manual fallback pass code desk.',
-          },
-          {
-            src: '/images/sports-hero.jpg',
-            label: 'Nexus Sports Lab Landing',
-            caption: 'Bilingual (EN/VI) member-facing storefront for packages, facilities, and schedules.',
-          },
+        captions: [
+          'Pitch landing page: “10 seconds before money leaves the wallet”.',
+          'Transfer confirmation: MIRA flags an impersonation scam with evidence.',
+          '15-second cooling lock before a high-risk transfer can proceed.',
+          'Safe recipient: verified account, no friction for the user.',
+          'Risk Ops console: account monitoring, SIMO blacklist, reports & audit log.',
         ],
         story: [
           {
-            code: '01 // THE PROBLEM',
-            heading: 'What bottleneck did the project solve?',
+            heading: 'The problem',
             points: [
-              'Scheduling chaos: Double-booked training rooms and overlapping coach slots.',
-              'Front-desk queues: Slow manual attendance checks and manual bank-transfer verification.',
-              'Cancellation friction & blind spots: No self-service refund/swap rules and unlinked trainee health metrics.',
+              'Scammers impersonate police, officials or delivery staff and push victims to transfer into “holding accounts” or mule wallets.',
+              'Victims usually realise only after the money has left, and risk teams lack a live feedback loop from user reports.',
             ],
           },
           {
-            code: '02 // MY ROLE',
-            heading: 'What did I build and own?',
+            heading: 'What we built',
             points: [
-              'Core developer in a 4-student SWP391 team, bridging Spring Boot REST APIs with React & Redux workflows.',
-              'Directly built QR check-in passes & scanner desk, checkout/voucher guards, 100% refund course cancellation, and 3-way schedule conflict locks.',
-              'Enforced role-based security across reschedule, transfer (24h rule), and support workflows.',
+              'Wallet surface (/app): recipient verification, impersonation / name-mismatch / mule-account / SIMO-blacklist detection and a 15-second cooling lock right before Confirm.',
+              'MIRA assistant: natural chat & voice payment commands, plus scanning of suspicious messages and links.',
+              'Risk Ops console (/admin): 3-role RBAC (Security Admin, Risk Analyst, Support Agent), blacklist/whitelist synced back to the wallet, community reports and an audit log.',
             ],
           },
           {
-            code: '03 // TECHNICAL SOLUTION',
-            heading: 'How we engineered it',
+            heading: 'Engineering decisions',
             points: [
-              '3-way conflict detection locking Coach × Room × Member simultaneously across recurring weekly series.',
-              'Automated VietQR / VNPay / MoMo payment flows isolating pending checkouts from active shopping carts.',
-              'Custom Vector RAG (Flyway V23 + VectorMath cosine search) grounding Gemini answers on 8 official club policy docs.',
+              'Hybrid AI core: a deterministic TypeScript risk engine scores 0–100 in under 10 ms; Gemini only explains the evidence, with a rule-based fallback in under 50 ms.',
+              'Input/output guardrails against prompt injection, PII and API-key masking, HMAC session cookies.',
+              'Dual-store sync (localStorage + BroadcastChannel + server API) keeps /app and /admin consistent even on serverless hosting.',
             ],
           },
           {
-            code: '04 // KEY TAKEAWAYS',
-            heading: 'What I learned from building it',
+            heading: 'What I learned',
             points: [
-              'Preventing payment & voucher race conditions when users open multiple checkout tabs.',
-              'Evolving a shared MySQL database safely through 36+ sequential Flyway migrations without breaking teammates’ branches.',
-              'Designing RAG retrieval & deterministic parsers so AI assists real actions instead of hallucinating rules.',
+              'Let rules make the decision and let the LLM explain it: no hallucinated verdicts on people’s money.',
+              'Encode fraud and legitimate scenarios as test fixtures so every rule change is measured against both.',
             ],
           },
         ],
       },
-      {
-        index: '02',
-        slug: 'go-with-bae',
-        title: 'Go With Bae',
-        roleBadge: 'BACKEND & DEPLOYMENT DEVELOPER · JAVA 21',
-        subtitle:
-          'Couple date-spot discovery, multi-criteria filtering, and collaborative voting web app engineered contract-first on Supabase PostgreSQL, Render, and Vercel.',
-        stack: [
-          'Java 21',
-          'Spring Boot 4.1',
-          'OpenAPI 3.0',
-          'PostgreSQL (Supabase)',
-          'Flyway',
-          'React 19 + TypeScript',
-          'Render + Vercel',
+      'nexus-sports-center': {
+        tagline: 'Multi-role sports-center ERP with an Agentic RAG assistant',
+        context: 'SWP391 team project · Team of 4',
+        role: 'Full-Stack Developer · Core workflows owner',
+        summary:
+          'An end-to-end operations platform for Managers, Receptionists, Coaches and Members: conflict-free scheduling, multi-gateway payments, QR check-in and a RAG assistant that can act inside chat.',
+        metrics: [
+          { value: '4', label: 'Roles + public guest site' },
+          { value: 'V1→V36', label: 'Flyway migrations' },
+          { value: '≥95%', label: 'Coverage gate in CI' },
         ],
-        repos: [
-          { label: 'BACKEND REPO ↗', url: 'https://github.com/michaeltran8386/gowithbae-be' },
-          { label: 'FRONTEND REPO ↗', url: 'https://github.com/michaeltran8386/gowithbae-fe' },
-        ],
-        screenshots: [
-          {
-            src: '/images/gowithbae-discover.jpg',
-            label: 'Curated Date-Spot Discovery',
-            caption: 'Multi-criteria venue search by mood, area, budget, and trending date ideas.',
-          },
+        captions: [
+          'Nexus AI (RAG) cites policy docs and lets members enrol directly in chat.',
+          'Receptionist check-in desk with real-time attendance and package verification.',
+          'Member QR pass scanner: webcam, image upload or manual pass code.',
+          'Bilingual (EN/VI) member-facing storefront for packages and schedules.',
         ],
         story: [
           {
-            code: '01 // THE PROBLEM',
-            heading: 'What bottleneck did the project solve?',
+            heading: 'The problem',
             points: [
-              'Couples spend too much time scrolling scattered reviews to find venues matching budget, area, and vibe.',
-              'Planning together over chat lacks structured voting, shared shortlists, and calendar reminders.',
+              'Double-booked rooms and overlapping coach slots.',
+              'Front-desk queues from manual attendance and bank-transfer verification.',
+              'No self-service rules for cancellation, refunds or class swaps.',
             ],
           },
           {
-            code: '02 // MY ROLE',
-            heading: 'What did I own?',
+            heading: 'My role',
             points: [
-              'Backend & Cloud Deployment Developer: owned collaborative choice voting, date plan scheduling (.ics & reminders), and venue support/reporting.',
-              'Designed PostgreSQL schemas on Supabase, integrated cross-member modules, and configured production cloud deployment.',
+              'Core developer bridging Spring Boot REST APIs with the React frontend.',
+              'Built the QR check-in passes & scanner desk, checkout/voucher guards, full-refund course cancellation and the 3-way schedule conflict lock.',
+              'Enforced role-based security across reschedule, transfer (24-hour rule) and support workflows.',
             ],
           },
           {
-            code: '03 // TECHNICAL SOLUTION',
-            heading: 'How we engineered it',
+            heading: 'Engineering decisions',
             points: [
-              'Contract-first API development: single openapi.yaml generating Spring Boot 4.1 Delegate interfaces and TypeScript client schemas.',
-              '41-table PostgreSQL schema on Supabase managed via Flyway with Row-Level Security (RLS) lockdown.',
-              'Deployed backend container to Render and frontend to Vercel with rewrite proxy rules for clean zero-CORS production routing.',
+              '3-way conflict detection locking Coach × Room × Member across recurring weekly series.',
+              'PayOS / VietQR / VNPay / MoMo flows that isolate pending checkouts from active carts.',
+              'Custom Vector RAG (cosine search) grounding Gemini answers on the club’s policy documents.',
+              'Docker Compose + Caddy auto-HTTPS deployment, with JaCoCo coverage gates in GitHub Actions.',
             ],
           },
           {
-            code: '04 // KEY TAKEAWAYS',
-            heading: 'What I learned from building it',
+            heading: 'What I learned',
             points: [
-              'Using OpenAPI 3.0 as a strict contract so Frontend and Backend developers work in parallel without payload mismatches.',
-              'Managing cloud database pooling (Supabase Session Pooler), CORS headers, and production environment configuration on Render.',
+              'Preventing voucher and payment race conditions when users open several checkout tabs.',
+              'Evolving a shared MySQL schema through 36 sequential Flyway migrations without breaking teammates’ branches.',
+              'Designing retrieval and deterministic parsers so AI assists real actions instead of inventing rules.',
             ],
           },
         ],
       },
-    ],
-    stackSection: {
-      sectionCode: 'SECTION 03 // TECHNICAL ARSENAL',
-      title: 'Core Engineering Stack.',
-      subtitle: 'Focused on backend reliability, clean SQL, and automated code quality.',
-      rows: [
-        {
-          code: '01',
-          category: 'Languages & Backend',
-          items: ['Java (Core, OOP, 17/21)', 'Spring Boot', 'Spring Security (JWT / OAuth2)', 'JPA / Hibernate', 'RESTful APIs', 'OpenAPI 3.0', 'C / C++', 'Maven'],
-          badge: 'PRIMARY FOCUS',
-        },
-        {
-          code: '02',
-          category: 'Databases & Migration',
-          items: ['PostgreSQL (Supabase)', 'MySQL', 'Microsoft SQL Server', 'Flyway DB Migration', 'Relational Schema Design'],
-          badge: 'DATA LAYER',
-        },
-        {
-          code: '03',
-          category: 'Testing & Code Quality',
-          items: ['JUnit 5', 'SonarQube', 'SpotBugs', 'Snyk Security', 'Clean Layered Architecture'],
-          badge: 'QUALITY GATES',
-        },
-        {
-          code: '04',
-          category: 'Frontend & Cloud Ops',
-          items: ['JavaScript / TypeScript', 'React', 'Redux', 'Bootstrap', 'Git & GitHub', 'Render', 'Vercel'],
-          badge: 'FULL-STACK',
-        },
+      'go-with-bae': {
+        tagline: 'Contract-first date-spot discovery platform',
+        context: 'Team project · Spring Boot 4 / Java 21',
+        role: 'Backend, Integration & UI',
+        summary:
+          'Couples discover venues by area, budget and mood, shortlist together and vote on a plan. One OpenAPI contract drives both the Spring Boot backend and the typed React client.',
+        metrics: [
+          { value: '1', label: 'OpenAPI contract for FE + BE' },
+          { value: '41', label: 'PostgreSQL tables via Flyway' },
+          { value: '35', label: 'Functional requirements in the contract' },
+        ],
+        captions: ['Multi-criteria venue discovery by mood, area, budget and trending ideas.'],
+        story: [
+          {
+            heading: 'The problem',
+            points: [
+              'Couples waste time scrolling scattered reviews to find venues that fit budget, area and vibe.',
+              'Planning over chat lacks shared shortlists, structured voting and reminders.',
+            ],
+          },
+          {
+            heading: 'My role',
+            points: [
+              'Owned collaborative voting, date-plan scheduling (.ics export & reminders) and venue support/reporting with authenticated attachments.',
+              'Designed PostgreSQL schemas on Supabase, integrated teammates’ modules and configured production deployment.',
+            ],
+          },
+          {
+            heading: 'Engineering decisions',
+            points: [
+              'A single openapi.yaml generates Spring Boot delegate interfaces and typed openapi-fetch clients for React 19.',
+              'Flyway-managed schema with Row-Level Security on Supabase; integration tests run against real Postgres.',
+              'Backend on Render, frontend on Vercel with rewrite proxy rules for clean, CORS-free routing.',
+            ],
+          },
+          {
+            heading: 'What I learned',
+            points: [
+              'A strict API contract lets frontend and backend work in parallel without payload mismatches.',
+              'Connection pooling, environment secrets and production configuration on managed cloud services.',
+            ],
+          },
+        ],
+      },
+      'dev-tech-radar': {
+        tagline: 'Autonomous daily AI news pipeline',
+        context: 'Personal project · Creator & maintainer',
+        role: 'Solo developer',
+        summary:
+          'Every morning at 07:00 (ICT) GitHub Actions collects trending repos, Hacker News, Hugging Face papers and Reddit, summarises them in Vietnamese with Gemini and delivers a digest to Telegram, at zero cost.',
+        metrics: [
+          { value: '07:00', label: 'Daily cron via GitHub Actions' },
+          { value: '4+', label: 'Sources with fallbacks' },
+          { value: '$0', label: 'Running cost' },
+        ],
+        captions: [],
+        story: [
+          {
+            heading: 'The problem',
+            points: [
+              'Keeping up with tech news means checking many sites every day, mostly in English and full of repeats.',
+            ],
+          },
+          {
+            heading: 'What I built',
+            points: [
+              'Pluggable sources (GitHub Search, HN Algolia → Firebase fallback, Hugging Face Daily Papers, Reddit JSON → RSS fallback) behind one NewsSource interface.',
+              'Gemini returns structured JSON in Vietnamese: what it is and why it matters for developers.',
+              'Telegram delivery with full HTML escaping and smart chunking under the 4,096-character limit.',
+            ],
+          },
+          {
+            heading: 'Engineering decisions',
+            points: [
+              'Per-source fault isolation: one blocked source never stops the digest.',
+              'URL normalisation (strip utm_*, trailing slashes) and an auto-committed sent_history.json prevent duplicates.',
+              'Dry-run mode and Vitest unit tests for safe local iteration.',
+            ],
+          },
+        ],
+      },
+      'van-gogh-starry-night': {
+        tagline: 'Immersive WebGL & GSAP tribute',
+        context: 'Personal creative-coding project',
+        role: 'Solo developer',
+        summary:
+          'A scroll-driven journey through Vincent van Gogh’s paintings, life and legacy, with custom shader transitions, particle choreography and an ambient soundtrack.',
+        metrics: [
+          { value: '12', label: 'Paintings in the virtual museum' },
+          { value: 'GLSL', label: 'Custom shader transitions' },
+          { value: 'GSAP', label: 'Scroll choreography' },
+        ],
+        captions: [
+          'Opening scene: animated Starry Night sky and title typography.',
+          '“Twelve windows into Vincent”: the virtual museum gallery.',
+        ],
+        story: [
+          {
+            heading: 'What it is',
+            points: [
+              'An interactive tribute that turns a biography into a museum walk: paintings, life chapters, legacy and an epilogue.',
+            ],
+          },
+          {
+            heading: 'How it is built',
+            points: [
+              'Three.js / WebGL scenes with custom GLSL shader transitions between paintings.',
+              'GSAP scroll-triggered choreography, particles and an optional ambient soundtrack.',
+              'A loading pipeline that preloads textures and audio before the experience starts.',
+            ],
+          },
+        ],
+      },
+    },
+    stack: {
+      eyebrow: 'Toolbox',
+      title: 'Technologies I work with.',
+      groups: [
+        { title: 'Backend', note: 'Primary focus', items: ['Java (Core, OOP, 17/21)', 'Spring Boot', 'Spring Security · JWT', 'JPA / Hibernate', 'REST · OpenAPI 3.0', 'Node.js · Express', 'Maven'] },
+        { title: 'Frontend', note: 'Full-stack', items: ['TypeScript', 'React 19', 'Next.js', 'Redux', 'Tailwind CSS', 'Three.js · GSAP'] },
+        { title: 'Data', note: 'Schema first', items: ['PostgreSQL · Supabase', 'MySQL', 'SQL Server', 'SQLite', 'Flyway migrations'] },
+        { title: 'AI', note: 'With fallbacks', items: ['Gemini API', 'Vector RAG', 'Structured output', 'Guardrails'] },
+        { title: 'Quality & DevOps', note: 'Ship safely', items: ['JUnit 5 · JaCoCo', 'Vitest', 'Playwright', 'SonarQube', 'Docker', 'GitHub Actions', 'Vercel · Render'] },
       ],
     },
-    credentials: {
-      sectionCode: 'SECTION 04 // EDUCATION & DIRECT CONTACT',
-      eduTitle: 'FPT University — B.S. in Software Engineering',
-      eduMeta: '2024 – 2028 · HO CHI MINH CITY · GPA 3.30 / 4.0',
-      honors: [
-        'Consecutive Honor Student across semesters',
-        'Achieved Grade A in Object-Oriented Programming (OOP) modules',
-        'Languages: Vietnamese (Native) · English (Intermediate)',
-      ],
-      certsHeading: 'COMPLETED CERTIFICATIONS',
+    journey: {
+      eyebrow: 'Education',
+      title: 'Learning in public, one shipped project at a time.',
+      eduTitle: 'FPT University HCMC',
+      eduMeta: 'B.S. Software Engineering · 2024 – 2028 · GPA 3.30 / 4.0',
+      honors: ['Consecutive honor student across semesters', 'Grade A in Object-Oriented Programming modules', 'MoMo Tech Contest 2026 participant'],
+      certsTitle: 'Certifications',
       certs: [
+        { title: 'Object-Oriented Programming in Java Specialization', issuer: 'Coursera' },
         { title: 'Data Structures and Algorithms', issuer: 'UC San Diego' },
         { title: 'Generative AI in Software Development', issuer: 'Amazon' },
-        { title: 'Object-Oriented Programming in Java Specialization', issuer: 'Specialization' },
       ],
-      contactHeading: 'DIRECT CONTACT',
-      availability: 'Ready to contribute as a Java Developer Intern.',
-      location: 'THU DUC, HO CHI MINH CITY, VIETNAM',
-      copyHint: 'CLICK EMAIL TO COPY',
-      copiedLabel: 'EMAIL COPIED TO CLIPBOARD ✓',
-      sendEmail: 'SEND EMAIL ↗',
+      langTitle: 'Languages',
+      langs: 'Vietnamese (native) · English (intermediate, comfortable with technical docs)',
     },
+    contact: {
+      eyebrow: 'Contact',
+      title: "Let's build something reliable together.",
+      body: "I'm looking for a Software Engineer internship in Java Backend or Full-Stack development. The fastest way to reach me is email.",
+      copy: 'Copy email',
+      copied: 'Copied!',
+      email: 'Send email',
+      location: 'Thu Duc, Ho Chi Minh City, Vietnam',
+    },
+    footer: 'Designed & built by Mai Xuân Sinh with React, TypeScript and Vite.',
   },
+
   vi: {
-    nav: {
-      about: '01. Giới Thiệu',
-      work: '02. Dự Án',
-      stack: '03. Công Nghệ',
-      contact: '04. Liên Hệ',
-      downloadCv: '↓ TẢI CV.PDF',
-    },
+    nav: { about: 'Giới thiệu', work: 'Dự án', stack: 'Công nghệ', contact: 'Liên hệ', cv: 'Tải CV' },
     hero: {
-      kicker: 'THỰC TẬP SINH JAVA BACKEND · TP. HỒ CHÍ MINH',
-      name: 'Mai Xuân Sinh.',
-      headline: 'Backend Java Chuẩn OOP, CSDL Chặt Chẽ & AI Thực Chiến.',
+      status: 'Đang tìm vị trí Thực tập Kỹ sư Phần mềm · 2026',
+      greeting: 'Xin chào, mình là',
+      name: 'Mai Xuân Sinh',
+      role: 'Lập trình viên Java Backend & Full-Stack',
       summary:
-        'Sinh viên Kỹ thuật Phần mềm Đại học FPT đam mê phát triển Backend với Core Java, Spring Boot, thiết kế CSDL quan hệ và giải quyết bài toán vận hành thực tế.',
-      meta: 'ĐẠI HỌC FPT (2024–2028) · GPA 3.30/4.0 · SINH VIÊN GIỎI LIÊN TIẾP',
-      ctaPrimary: 'XEM CHI TIẾT DỰ ÁN ↓',
-      ctaCv: '↓ TẢI BẢN CV (PDF)',
-      ctaGithub: 'TRANG GITHUB ↗',
-      sceneHint: 'KÉO ĐỂ XOAY · BẤM TẦNG ĐỂ XEM',
-      coderName: 'Sinh',
-      botName: 'Nexus AI',
-      dialogue: [
-        { who: 'coder', text: 'Nexus ơi, hội viên muốn đặt Yoga 19h ở phòng P102, chốt được không?' },
-        { who: 'bot', text: 'Đang kiểm tra HLV × Phòng × Học viên… HLV Minh đã có lớp giờ đó. Đã chặn trùng lịch.' },
-        { who: 'coder', text: 'Chuẩn. Gợi ý khung giờ trống kế tiếp rồi khóa cả ba nhé.' },
-        { who: 'bot', text: '20h còn trống. Đã đặt — voucher chỉ áp một lần, chặn thanh toán trùng ✓' },
-        { who: 'coder', text: 'Trước khi mở PR, chạy JUnit với SonarQube giúp mình.' },
-        { who: 'bot', text: 'Toàn bộ test xanh. Quality gate đạt, không có lỗi nghiêm trọng.' },
-        { who: 'coder', text: 'Nếu hội viên hỏi chính sách hoàn tiền thì sao?' },
-        { who: 'bot', text: 'Mình tra tài liệu nội quy bằng Vector RAG và trích nguồn rõ ràng. Không đoán bừa.' },
-        { who: 'coder', text: 'Tuyệt. Migrate bằng Flyway rồi deploy thôi.' },
-        { who: 'bot', text: 'Schema đã cập nhật, deploy xong. Hẹn gặp ở sprint sau nhé Sinh!' },
-      ],
-      pyramidTiers: [
-        { num: '01', label: 'Thiết Kế SQL & Flyway', short: 'SQL · FLYWAY' },
-        { num: '02', label: 'Core Java & Chuẩn OOP', short: 'JAVA · OOP' },
-        { num: '03', label: 'Spring Boot & JWT API', short: 'SPRING BOOT' },
-        { num: '04', label: 'Kiểm Thử JUnit & SonarQube', short: 'JUNIT · SONAR' },
-        { num: '05', label: 'Vector RAG & Cloud Deploy', short: 'RAG · CLOUD' },
-      ],
+        'Sinh viên Kỹ thuật Phần mềm Đại học FPT TP.HCM. Mình biến những quy trình rối rắm ngoài đời thực thành hệ thống web đáng tin cậy: API Spring Boot & TypeScript gọn gàng, CSDL quan hệ chặt chẽ và AI thực tế có cơ chế dự phòng an toàn.',
+      ctaWork: 'Xem dự án',
+      ctaCv: 'Tải CV',
+      ctaGithub: 'GitHub',
     },
-    metrics: [
-      { value: '3.30', suffix: '/4.0', label: 'GPA Tích Lũy · SV Giỏi Liên Tiếp' },
-      { value: '02', label: 'Hệ Thống Thực Chiến · Java & React' },
-      { value: 'Điểm A', label: 'Các Học Phần Lập Trình OOP' },
-      { value: '03', label: 'Chứng Chỉ Chuyên Môn Quốc Tế' },
+    stats: [
+      { value: '3.30/4.0', label: 'GPA · Sinh viên giỏi liên tiếp' },
+      { value: '5', label: 'Dự án đã hoàn thiện · 4 bản demo' },
+      { value: '≥95%', label: 'Ngưỡng test coverage trong CI (Nexus)' },
+      { value: '3', label: 'Chứng chỉ chuyên môn' },
     ],
     about: {
-      sectionCode: 'PHẦN 01 // TÔI LÀ AI & CÁCH LÀM VIỆC',
-      title: 'Tư Duy Backend Vững Chắc, Chủ Động Toàn Luồng.',
-      subtitle: 'Tóm tắt ngắn gọn về định hướng, thói quen kỹ thuật và trải nghiệm làm việc nhóm.',
-      pillars: [
+      eyebrow: 'Về mình',
+      title: 'Tư duy Backend vững, làm chủ toàn bộ luồng.',
+      cards: [
         {
-          num: '01',
-          title: 'Tôi Là Ai',
-          body: 'Sinh viên ngành Kỹ thuật Phần mềm tại Đại học FPT TP.HCM (2024–2028), có nền tảng vững về Lập trình Hướng đối tượng (OOP), Cấu trúc dữ liệu & Giải thuật và thiết kế CSDL quan hệ.',
-          highlight: 'Sinh viên Giỏi liên tiếp · Điểm A môn OOP',
+          title: 'Mình là ai',
+          body: 'Sinh viên Kỹ thuật Phần mềm Đại học FPT (2024–2028), nền tảng vững về OOP, cấu trúc dữ liệu và thiết kế CSDL quan hệ; hiện phát triển cả Java lẫn TypeScript.',
+          tags: ['SV giỏi liên tiếp', 'Điểm A môn OOP'],
         },
         {
-          num: '02',
-          title: 'Cách Tôi Viết Code',
-          body: 'Tổ chức kiến trúc phân tầng rõ ràng (Controller → Service → Repository), quản lý phiên bản DB bằng Flyway, phân quyền JWT chặt chẽ và kiểm tra chất lượng tự động.',
-          highlight: 'JUnit 5 · SonarQube · SpotBugs · Snyk',
+          title: 'Cách mình làm',
+          body: 'Kiến trúc phân tầng (Controller → Service → Repository), API contract-first với OpenAPI, quản lý phiên bản DB bằng Flyway, phân quyền theo vai trò và kiểm định chất lượng tự động.',
+          tags: ['OpenAPI', 'Flyway', 'RBAC', 'CI gate'],
         },
         {
-          num: '03',
-          title: 'Trải Nghiệm Thực Chiến',
-          body: 'Làm việc trong nhóm 4 thành viên theo quy trình agile, mình trực tiếp xử lý luồng thanh toán, quét mã QR, thiết kế OpenAPI contract và đưa hệ thống lên Supabase, Render & Vercel.',
-          highlight: 'Git Pull Request · Code Review · Triển Khai Cloud',
+          title: 'Làm việc nhóm',
+          body: 'Phát triển cùng nhóm 3–4 người qua quy trình Pull Request và code review: thanh toán, check-in QR, tích hợp contract-first, triển khai cloud và một bài dự thi fintech.',
+          tags: ['Agile', 'Code review', 'Cloud'],
+        },
+        {
+          title: 'AI thực tế',
+          body: 'Dùng LLM đúng chỗ, giữ phần quyết định có tính xác định: Vector RAG bám tài liệu thật, Gemini trả về dữ liệu có cấu trúc, guardrails và cơ chế dự phòng theo luật.',
+          tags: ['Vector RAG', 'Gemini', 'Guardrails'],
         },
       ],
     },
-    workHeader: {
-      sectionCode: 'PHẦN 02 // HỒ SƠ DỰ ÁN THỰC TẾ',
-      title: 'Bài Toán Đặt Ra, Vai Trò & Bài Học Đúc Kết.',
-      subtitle: 'Bấm vào bất kỳ ảnh màn hình nào để phóng to rõ nét.',
-      galleryHint: 'BẤM VÀO ẢNH ĐỂ PHÓNG TO ↗',
+    work: {
+      eyebrow: 'Dự án tiêu biểu',
+      title: 'Những sản phẩm mình đã xây dựng.',
+      subtitle: 'Bấm vào thẻ bất kỳ để xem chi tiết: bài toán, giải pháp, quyết định kỹ thuật và bài học rút ra.',
+      featured: 'Nổi bật',
+      caseStudy: 'Xem chi tiết',
+      live: 'Bản demo',
+      close: 'Đóng',
+      stackLabel: 'Công nghệ',
+      galleryLabel: 'Ảnh chụp màn hình',
     },
-    projects: [
-      {
-        index: '01',
-        slug: 'nexus-sports-center',
-        title: 'Nexus Sports Center',
-        roleBadge: 'FULL-STACK DEVELOPER · PHỤ TRÁCH NGHIỆP VỤ LÕI · NHÓM 4 NGƯỜI',
-        subtitle:
-          'Hệ thống quản lý trung tâm thể thao 360° kết nối Hội viên, HLV, Lễ tân và Quản lý; tích hợp thanh toán trực tuyến, quét QR Check-in và trợ lý ảo Agentic RAG AI.',
-        stack: [
-          'Java 17/21',
-          'Spring Boot 3',
-          'Spring Security + JWT',
-          'MySQL 8.4 + Flyway',
-          'Vector RAG + Gemini',
-          'VietQR / VNPay / MoMo',
-          'React 19 + Redux',
+    projects: {
+      'momo-mira': {
+        tagline: 'Trợ lý thanh toán AI & lá chắn chống lừa đảo',
+        context: 'MoMo Tech Contest 2026 · Team VeryHuman (3 thành viên)',
+        role: 'Full-Stack Developer',
+        summary:
+          'Không gian làm việc fintech hai mặt: Ví (/app) kiểm tra người nhận và cảnh báo lừa đảo trong 10 giây ngay trước nút Xác nhận, cùng bảng điều phối Fraud/SecOps (/admin) đồng bộ theo thời gian thực.',
+        metrics: [
+          { value: '<10s', label: 'Kiểm tra rủi ro trước khi chuyển' },
+          { value: '0%', label: 'Báo nhầm trên 150 giao dịch hợp lệ' },
+          { value: '103', label: 'Test tự động · 300 kịch bản rủi ro' },
         ],
-        repos: [
-          { label: 'MÃ NGUỒN GITHUB ↗', url: 'https://github.com/DinDin2312/SWP391-team-4' },
-        ],
-        screenshots: [
-          {
-            src: '/images/sports-ai-rag.jpg',
-            label: 'Trợ Lý Nexus AI (RAG) & Đặt Lớp',
-            caption: 'Chatbot RAG trích dẫn đúng quy định trung tâm và cho phép bấm đăng ký lớp học ngay trong khung chat.',
-          },
-          {
-            src: '/images/sports-checkin.jpg',
-            label: 'Quầy Check-in Lễ Tân Thời Gian Thực',
-            caption: 'Theo dõi lượt ra/vào phòng tập trực tiếp, kiểm tra trạng thái thẻ hội viên tức thì.',
-          },
-          {
-            src: '/images/sports-qr.jpg',
-            label: 'Trình Quét Thẻ QR Hội Viên',
-            caption: 'Hỗ trợ quét QR bằng Webcam, tải ảnh mã QR hoặc nhập mã thẻ dự phòng tại quầy.',
-          },
-          {
-            src: '/images/sports-hero.jpg',
-            label: 'Trang Chủ Nexus Sports Lab',
-            caption: 'Giao diện song ngữ (EN/VI) giới thiệu gói tập, cơ sở vật chất và lộ trình khóa học.',
-          },
+        captions: [
+          'Trang giới thiệu: “10 giây trước khi tiền rời ví”.',
+          'Màn hình xác nhận: MIRA phát hiện mạo danh cơ quan kèm bằng chứng.',
+          'Khóa chờ 15 giây trước giao dịch rủi ro cao.',
+          'Người nhận an toàn: xác thực xong, không làm phiền người dùng.',
+          'Bảng Risk Ops: giám sát tài khoản, Blacklist SIMO, báo cáo & nhật ký audit.',
         ],
         story: [
           {
-            code: '01 // BÀI TOÁN ĐẶT RA',
-            heading: 'Dự án giải quyết nỗi đau gì?',
+            heading: 'Bài toán',
             points: [
-              'Hỗn loạn lịch tập: Trùng phòng tập và chồng chéo ca dạy của Huấn luyện viên.',
-              'Ùn tắc quầy lễ tân: Điểm danh thủ công và đối soát chuyển khoản chậm chạp.',
-              'Khó hủy/đổi lớp & thiếu theo dõi sức khỏe: Không có cơ chế tự động hoàn tiền/đổi buổi và dữ liệu chấn thương tách rời khỏi lớp học.',
+              'Kẻ gian mạo danh công an, cơ quan nhà nước hay shipper, dụ nạn nhân chuyển tiền vào “tài khoản tạm giữ” hoặc ví trung gian.',
+              'Nạn nhân thường chỉ nhận ra khi tiền đã đi, còn đội rủi ro thiếu kênh phản hồi trực tiếp từ báo cáo người dùng.',
             ],
           },
           {
-            code: '02 // VAI TRÒ CỦA TÔI',
-            heading: 'Tôi đã trực tiếp xây dựng phần nào?',
+            heading: 'Sản phẩm của đội',
             points: [
-              'Thành viên nòng cốt trong nhóm 4 sinh viên đồ án SWP391, trực tiếp kết nối REST API Spring Boot với giao diện React/Redux.',
-              'Trực tiếp xây dựng phân hệ Quét QR Check-in & thẻ QR, luồng giỏ hàng/voucher, hủy khóa học hoàn voucher 100% và khóa chống trùng lịch 3 chiều.',
-              'Thiết lập phân quyền bảo mật cho đổi lịch dạy, chuyển nhượng gói tập (quy tắc 24h) và xử lý yêu cầu hỗ trợ.',
+              'Ví (/app): xác thực người nhận, phát hiện mạo danh / lệch tên / ví gom tiền / Blacklist SIMO và khóa chờ 15 giây ngay trước nút Xác nhận.',
+              'Trợ lý MIRA: ra lệnh chuyển tiền tự nhiên bằng chat & giọng nói, quét tin nhắn và đường link lừa đảo.',
+              'Bảng Risk Ops (/admin): RBAC 3 vai trò (Security Admin, Risk Analyst, Support Agent), Blacklist/Whitelist đồng bộ ngược về ví, báo cáo cộng đồng và nhật ký audit.',
             ],
           },
           {
-            code: '03 // GIẢI PHÁP KỸ THUẬT',
-            heading: 'Cách nhóm giải quyết bằng công nghệ',
+            heading: 'Quyết định kỹ thuật',
             points: [
-              'Thuật toán kiểm tra trùng lịch 3 chiều khóa đồng thời HLV × Phòng × Học viên cho cả chuỗi lớp lặp hàng tuần.',
-              'Tự động hóa thanh toán VietQR / VNPay / MoMo, tách riêng đơn chờ thanh toán khỏi giỏ hàng mới để chống lỗi trùng đơn.',
-              'Xây dựng Vector RAG riêng (Flyway V23 + VectorMath cosine) giúp Gemini trả lời bám sát 8 tài liệu chính sách của trung tâm.',
+              'Lõi AI lai: Risk Engine TypeScript xác định chấm điểm 0–100 dưới 10 ms; Gemini chỉ diễn giải bằng chứng, có fallback theo luật dưới 50 ms.',
+              'Guardrails đầu vào/đầu ra chống prompt injection, che PII & API key, session cookie ký HMAC.',
+              'Đồng bộ hai kho (localStorage + BroadcastChannel + Server API) giữ /app và /admin nhất quán kể cả trên serverless.',
             ],
           },
           {
-            code: '04 // BÀI HỌC ĐÚC KẾT',
-            heading: 'Tôi học được gì sau dự án?',
+            heading: 'Bài học',
             points: [
-              'Kinh nghiệm xử lý race-condition khi áp dụng voucher và thanh toán bất đồng bộ qua cổng thanh toán.',
-              'Cách quản lý 36+ bản migration SQL bằng Flyway an toàn khi nhiều thành viên cùng sửa database.',
-              'Cách kết hợp tìm kiếm Vector RAG với kiểm soát đầu ra để AI hỗ trợ nghiệp vụ chính xác, không bịa thông tin.',
+              'Để luật ra quyết định, để LLM giải thích: không có phán quyết “ảo giác” trên tiền của người dùng.',
+              'Mã hóa kịch bản lừa đảo và hợp lệ thành bộ test để mọi thay đổi luật đều được đo trên cả hai phía.',
             ],
           },
         ],
       },
-      {
-        index: '02',
-        slug: 'go-with-bae',
-        title: 'Go With Bae',
-        roleBadge: 'BACKEND & DEPLOYMENT DEVELOPER · JAVA 21',
-        subtitle:
-          'Ứng dụng gợi ý địa điểm hẹn hò, lọc đa tiêu chí và bỏ phiếu chốt lịch hẹn chung, phát triển theo chuẩn OpenAPI Contract-First và triển khai trên Supabase, Render & Vercel.',
-        stack: [
-          'Java 21',
-          'Spring Boot 4.1',
-          'OpenAPI 3.0',
-          'PostgreSQL (Supabase)',
-          'Flyway',
-          'React 19 + TypeScript',
-          'Render + Vercel',
+      'nexus-sports-center': {
+        tagline: 'ERP trung tâm thể thao đa vai trò với trợ lý Agentic RAG',
+        context: 'Đồ án SWP391 · Nhóm 4 người',
+        role: 'Full-Stack Developer · Phụ trách nghiệp vụ lõi',
+        summary:
+          'Nền tảng vận hành trọn vẹn cho Quản lý, Lễ tân, HLV và Hội viên: xếp lịch không trùng, thanh toán đa cổng, check-in QR và trợ lý RAG thao tác ngay trong khung chat.',
+        metrics: [
+          { value: '4', label: 'Vai trò + trang khách vãng lai' },
+          { value: 'V1→V36', label: 'Flyway migrations' },
+          { value: '≥95%', label: 'Ngưỡng coverage trong CI' },
         ],
-        repos: [
-          { label: 'REPO BACKEND ↗', url: 'https://github.com/michaeltran8386/gowithbae-be' },
-          { label: 'REPO FRONTEND ↗', url: 'https://github.com/michaeltran8386/gowithbae-fe' },
-        ],
-        screenshots: [
-          {
-            src: '/images/gowithbae-discover.jpg',
-            label: 'Khám Phá & Gợi Ý Nơi Hẹn Hò',
-            caption: 'Tìm kiếm địa điểm theo khu vực, ngân sách, chủ đề buổi hẹn và xu hướng nổi bật.',
-          },
+        captions: [
+          'Nexus AI (RAG) trích dẫn nội quy và cho phép đăng ký lớp ngay trong chat.',
+          'Quầy check-in lễ tân: theo dõi ra/vào và kiểm tra gói tập tức thì.',
+          'Quét thẻ QR hội viên bằng webcam, tải ảnh hoặc nhập mã dự phòng.',
+          'Trang chủ song ngữ (EN/VI) giới thiệu gói tập và lịch học.',
         ],
         story: [
           {
-            code: '01 // BÀI TOÁN ĐẶT RA',
-            heading: 'Dự án giải quyết vấn đề gì?',
+            heading: 'Bài toán',
             points: [
-              'Các cặp đôi tốn nhiều thời gian lướt review rời rạc để tìm quán đúng ngân sách, khu vực và không gian mong muốn.',
-              'Khó thống nhất địa điểm khi rủ nhau qua tin nhắn vì thiếu công cụ bỏ phiếu chung và nhắc lịch hẹn.',
+              'Trùng phòng tập và chồng chéo ca dạy của huấn luyện viên.',
+              'Ùn tắc quầy lễ tân vì điểm danh và đối soát chuyển khoản thủ công.',
+              'Không có cơ chế tự phục vụ cho hủy lớp, hoàn tiền hay đổi buổi.',
             ],
           },
           {
-            code: '02 // VAI TRÒ CỦA TÔI',
-            heading: 'Tôi đã đảm nhận phần nào?',
+            heading: 'Vai trò của mình',
             points: [
-              'Backend & Deployment Developer: phụ trách luồng mời bình chọn địa điểm chung, lập kế hoạch buổi hẹn (xuất lịch .ics & lời nhắc) và báo cáo/hỗ trợ.',
-              'Thiết kế schema PostgreSQL trên Supabase, tích hợp code giữa các thành viên và cấu hình đưa hệ thống lên Cloud.',
+              'Thành viên nòng cốt, kết nối REST API Spring Boot với giao diện React.',
+              'Trực tiếp xây dựng thẻ & quầy quét QR check-in, chặn lỗi giỏ hàng/voucher, hủy khóa học hoàn 100% và khóa chống trùng lịch 3 chiều.',
+              'Phân quyền bảo mật cho đổi lịch dạy, chuyển nhượng gói tập (quy tắc 24h) và xử lý yêu cầu hỗ trợ.',
             ],
           },
           {
-            code: '03 // GIẢI PHÁP KỸ THUẬT',
-            heading: 'Kiến trúc & Triển khai',
+            heading: 'Quyết định kỹ thuật',
             points: [
-              'Phát triển Contract-First: dùng một file openapi.yaml duy nhất để sinh tự động khung Spring Boot 4.1 (Java 21) và kiểu dữ liệu TypeScript bên FE.',
-              'Quản lý 41 bảng PostgreSQL trên Supabase qua Flyway kèm khóa bảo mật Row-Level Security (RLS).',
-              'Triển khai Backend trên Render kết hợp Vercel Rewrite Proxy giúp gọi API mượt, xử lý gọn vấn đề CORS trên môi trường Production.',
+              'Kiểm tra trùng lịch 3 chiều khóa đồng thời HLV × Phòng × Học viên cho cả chuỗi lớp lặp hàng tuần.',
+              'Luồng PayOS / VietQR / VNPay / MoMo tách đơn chờ thanh toán khỏi giỏ hàng mới để chống trùng đơn.',
+              'Vector RAG tự xây (cosine search) giúp Gemini trả lời bám sát tài liệu chính sách của trung tâm.',
+              'Triển khai Docker Compose + Caddy auto-HTTPS, ngưỡng coverage JaCoCo trong GitHub Actions.',
             ],
           },
           {
-            code: '04 // BÀI HỌC ĐÚC KẾT',
-            heading: 'Tôi học được gì sau dự án?',
+            heading: 'Bài học',
             points: [
-              'Hiểu rõ sức mạnh của chuẩn OpenAPI 3.0 giúp FE và BE code song song mà không bị lệch cấu trúc JSON.',
-              'Nắm vững cách cấu hình Connection Pooler (Supabase), bảo mật biến môi trường và vận hành dịch vụ thực tế trên Render & Vercel.',
+              'Xử lý race-condition khi áp voucher và thanh toán lúc người dùng mở nhiều tab.',
+              'Quản lý an toàn 36 bản migration Flyway khi nhiều thành viên cùng sửa database.',
+              'Thiết kế truy xuất và parser xác định để AI hỗ trợ nghiệp vụ thật, không bịa quy định.',
             ],
           },
         ],
       },
-    ],
-    stackSection: {
-      sectionCode: 'PHẦN 03 // NĂNG LỰC KỸ THUẬT',
-      title: 'Công Nghệ Sử Dụng.',
-      subtitle: 'Tập trung vào nền tảng Java Backend, thiết kế SQL chuẩn và kiểm định chất lượng code.',
-      rows: [
-        {
-          code: '01',
-          category: 'Ngôn Ngữ & Backend',
-          items: ['Java (Core, OOP, 17/21)', 'Spring Boot', 'Spring Security (JWT / OAuth2)', 'JPA / Hibernate', 'RESTful APIs', 'OpenAPI 3.0', 'C / C++', 'Maven'],
-          badge: 'TRỌNG TÂM',
-        },
-        {
-          code: '02',
-          category: 'Cơ Sở Dữ Liệu',
-          items: ['PostgreSQL (Supabase)', 'MySQL', 'Microsoft SQL Server', 'Flyway Migration', 'Thiết Kế Schema Quan Hệ'],
-          badge: 'DỮ LIỆU',
-        },
-        {
-          code: '03',
-          category: 'Kiểm Thử & Chất Lượng',
-          items: ['JUnit 5', 'SonarQube', 'SpotBugs', 'Snyk Security', 'Kiến Trúc Phân Tầng Sạch'],
-          badge: 'CHẤT LƯỢNG',
-        },
-        {
-          code: '04',
-          category: 'Frontend & Triển Khai',
-          items: ['JavaScript / TypeScript', 'React', 'Redux', 'Bootstrap', 'Git & GitHub', 'Render', 'Vercel'],
-          badge: 'FULL-STACK',
-        },
+      'go-with-bae': {
+        tagline: 'Nền tảng gợi ý địa điểm hẹn hò theo chuẩn contract-first',
+        context: 'Dự án nhóm · Spring Boot 4 / Java 21',
+        role: 'Backend, Tích hợp & UI',
+        summary:
+          'Các cặp đôi tìm địa điểm theo khu vực, ngân sách, không khí, cùng lập danh sách và bỏ phiếu chốt lịch. Một file OpenAPI duy nhất sinh code cho cả backend Spring Boot lẫn client React.',
+        metrics: [
+          { value: '1', label: 'OpenAPI contract cho FE + BE' },
+          { value: '41', label: 'Bảng PostgreSQL qua Flyway' },
+          { value: '35', label: 'Yêu cầu chức năng trong contract' },
+        ],
+        captions: ['Tìm địa điểm theo nhiều tiêu chí: không khí, khu vực, ngân sách và xu hướng.'],
+        story: [
+          {
+            heading: 'Bài toán',
+            points: [
+              'Các cặp đôi mất nhiều thời gian lướt review rời rạc để tìm quán hợp ngân sách, khu vực và không gian.',
+              'Rủ nhau qua tin nhắn thiếu danh sách chung, bỏ phiếu có cấu trúc và nhắc lịch.',
+            ],
+          },
+          {
+            heading: 'Vai trò của mình',
+            points: [
+              'Phụ trách bỏ phiếu chọn địa điểm chung, lập kế hoạch hẹn (xuất .ics & nhắc lịch) và hỗ trợ/báo cáo kèm tệp đính kèm có xác thực.',
+              'Thiết kế schema PostgreSQL trên Supabase, tích hợp module giữa các thành viên và cấu hình triển khai production.',
+            ],
+          },
+          {
+            heading: 'Quyết định kỹ thuật',
+            points: [
+              'Một file openapi.yaml sinh delegate interface cho Spring Boot và client openapi-fetch có kiểu cho React 19.',
+              'Schema quản lý bằng Flyway, bật Row-Level Security trên Supabase; integration test chạy trên Postgres thật.',
+              'Backend trên Render, frontend trên Vercel với rewrite proxy, gọi API gọn gàng không lỗi CORS.',
+            ],
+          },
+          {
+            heading: 'Bài học',
+            points: [
+              'Contract API chặt chẽ giúp FE và BE code song song mà không lệch cấu trúc JSON.',
+              'Connection pooling, bảo mật biến môi trường và cấu hình production trên dịch vụ cloud.',
+            ],
+          },
+        ],
+      },
+      'dev-tech-radar': {
+        tagline: 'Pipeline tin công nghệ tự động mỗi ngày',
+        context: 'Dự án cá nhân · Tác giả & duy trì',
+        role: 'Tự phát triển',
+        summary:
+          'Đúng 07:00 sáng mỗi ngày, GitHub Actions gom repo đang hot, Hacker News, paper Hugging Face và Reddit, tóm tắt bằng tiếng Việt qua Gemini rồi gửi bản tin về Telegram, hoàn toàn miễn phí.',
+        metrics: [
+          { value: '07:00', label: 'Chạy hằng ngày bằng GitHub Actions' },
+          { value: '4+', label: 'Nguồn tin có dự phòng' },
+          { value: '$0', label: 'Chi phí vận hành' },
+        ],
+        captions: [],
+        story: [
+          {
+            heading: 'Bài toán',
+            points: ['Theo dõi tin công nghệ nghĩa là mỗi ngày phải lướt nhiều trang, phần lớn bằng tiếng Anh và trùng lặp.'],
+          },
+          {
+            heading: 'Mình đã xây dựng',
+            points: [
+              'Các nguồn tin dạng plugin (GitHub Search, HN Algolia → fallback Firebase, Hugging Face Daily Papers, Reddit JSON → fallback RSS) chung một interface NewsSource.',
+              'Gemini trả về JSON có cấu trúc bằng tiếng Việt: nó là gì và vì sao dev nên quan tâm.',
+              'Gửi Telegram với escape HTML đầy đủ và tự chia tin dưới giới hạn 4.096 ký tự.',
+            ],
+          },
+          {
+            heading: 'Quyết định kỹ thuật',
+            points: [
+              'Cô lập lỗi từng nguồn: một nguồn bị chặn không làm hỏng cả bản tin.',
+              'Chuẩn hóa URL (bỏ utm_*, dấu / cuối) và tự commit sent_history.json để không gửi trùng.',
+              'Chế độ dry-run và unit test Vitest để thử nghiệm an toàn trên máy.',
+            ],
+          },
+        ],
+      },
+      'van-gogh-starry-night': {
+        tagline: 'Trang tưởng niệm tương tác bằng WebGL & GSAP',
+        context: 'Dự án creative coding cá nhân',
+        role: 'Tự phát triển',
+        summary:
+          'Hành trình cuộn trang qua tranh, cuộc đời và di sản của Vincent van Gogh, với hiệu ứng chuyển cảnh shader tự viết, hạt chuyển động và nhạc nền.',
+        metrics: [
+          { value: '12', label: 'Bức tranh trong bảo tàng ảo' },
+          { value: 'GLSL', label: 'Shader chuyển cảnh tự viết' },
+          { value: 'GSAP', label: 'Dàn dựng theo cuộn trang' },
+        ],
+        captions: [
+          'Cảnh mở đầu: bầu trời Starry Night chuyển động cùng typography.',
+          '“Twelve windows into Vincent”: phòng tranh trong bảo tàng ảo.',
+        ],
+        story: [
+          {
+            heading: 'Dự án là gì',
+            points: ['Một trang tưởng niệm tương tác biến tiểu sử thành chuyến dạo bảo tàng: tranh, các chặng đời, di sản và lời kết.'],
+          },
+          {
+            heading: 'Cách xây dựng',
+            points: [
+              'Cảnh Three.js / WebGL với shader GLSL tự viết để chuyển giữa các bức tranh.',
+              'GSAP điều khiển chuyển động theo cuộn trang, hiệu ứng hạt và nhạc nền tùy chọn.',
+              'Màn hình tải trước texture và âm thanh trước khi trải nghiệm bắt đầu.',
+            ],
+          },
+        ],
+      },
+    },
+    stack: {
+      eyebrow: 'Công cụ',
+      title: 'Công nghệ mình sử dụng.',
+      groups: [
+        { title: 'Backend', note: 'Trọng tâm', items: ['Java (Core, OOP, 17/21)', 'Spring Boot', 'Spring Security · JWT', 'JPA / Hibernate', 'REST · OpenAPI 3.0', 'Node.js · Express', 'Maven'] },
+        { title: 'Frontend', note: 'Full-stack', items: ['TypeScript', 'React 19', 'Next.js', 'Redux', 'Tailwind CSS', 'Three.js · GSAP'] },
+        { title: 'Dữ liệu', note: 'Schema trước', items: ['PostgreSQL · Supabase', 'MySQL', 'SQL Server', 'SQLite', 'Flyway migrations'] },
+        { title: 'AI', note: 'Luôn có dự phòng', items: ['Gemini API', 'Vector RAG', 'Structured output', 'Guardrails'] },
+        { title: 'Chất lượng & DevOps', note: 'Ship an toàn', items: ['JUnit 5 · JaCoCo', 'Vitest', 'Playwright', 'SonarQube', 'Docker', 'GitHub Actions', 'Vercel · Render'] },
       ],
     },
-    credentials: {
-      sectionCode: 'PHẦN 04 // HỌC VẤN & LIÊN HỆ TRỰC TIẾP',
-      eduTitle: 'Đại học FPT — Kỹ thuật Phần mềm (Software Engineering)',
-      eduMeta: '2024 – 2028 · TP. HỒ CHÍ MINH · GPA 3.30 / 4.0',
-      honors: [
-        'Danh hiệu Sinh viên Giỏi liên tiếp qua các học kỳ (Consecutive Honor Student)',
-        'Đạt điểm A các học phần Lập trình Hướng đối tượng (OOP)',
-        'Ngoại ngữ: Tiếng Việt (Bản ngữ) · Tiếng Anh (Trung cấp — đọc hiểu tài liệu kỹ thuật tốt)',
-      ],
-      certsHeading: 'CHỨNG CHỈ HOÀN THÀNH',
+    journey: {
+      eyebrow: 'Học vấn',
+      title: 'Học qua từng sản phẩm được đưa vào sử dụng.',
+      eduTitle: 'Đại học FPT TP.HCM',
+      eduMeta: 'Kỹ thuật Phần mềm · 2024 – 2028 · GPA 3.30 / 4.0',
+      honors: ['Sinh viên giỏi liên tiếp qua các học kỳ', 'Điểm A các học phần Lập trình Hướng đối tượng', 'Tham gia MoMo Tech Contest 2026'],
+      certsTitle: 'Chứng chỉ',
       certs: [
+        { title: 'Object-Oriented Programming in Java Specialization', issuer: 'Coursera' },
         { title: 'Data Structures and Algorithms', issuer: 'UC San Diego' },
         { title: 'Generative AI in Software Development', issuer: 'Amazon' },
-        { title: 'Object-Oriented Programming in Java Specialization', issuer: 'Specialization' },
       ],
-      contactHeading: 'LIÊN HỆ TUYỂN DỤNG',
-      availability: 'Sẵn sàng tham gia thực tập vị trí Java Developer Intern.',
-      location: 'THỦ ĐỨC, TP. HỒ CHÍ MINH',
-      copyHint: 'BẤM VÀO EMAIL ĐỂ SAO CHÉP',
-      copiedLabel: 'ĐÃ SAO CHÉP EMAIL ✓',
-      sendEmail: 'GỬI EMAIL NGAY ↗',
+      langTitle: 'Ngoại ngữ',
+      langs: 'Tiếng Việt (bản ngữ) · Tiếng Anh (trung cấp, đọc tốt tài liệu kỹ thuật)',
     },
+    contact: {
+      eyebrow: 'Liên hệ',
+      title: 'Cùng xây dựng thứ gì đó đáng tin cậy nhé.',
+      body: 'Mình đang tìm vị trí thực tập Kỹ sư Phần mềm mảng Java Backend hoặc Full-Stack. Cách nhanh nhất để liên hệ là qua email.',
+      copy: 'Sao chép email',
+      copied: 'Đã sao chép!',
+      email: 'Gửi email',
+      location: 'Thủ Đức, TP. Hồ Chí Minh, Việt Nam',
+    },
+    footer: 'Thiết kế & phát triển bởi Mai Xuân Sinh với React, TypeScript và Vite.',
   },
 };
