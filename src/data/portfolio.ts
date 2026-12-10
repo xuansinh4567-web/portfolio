@@ -10,7 +10,7 @@ export const CV_FILENAME = 'Mai_Xuan_Sinh_CV.pdf';
 /* Projects: language-neutral metadata + per-locale copy               */
 /* ------------------------------------------------------------------ */
 
-export type CoverKind = 'momo' | 'image' | 'radar';
+export type CoverKind = 'collage' | 'image' | 'radar';
 export type CardSize = 'xl' | 'lg' | 'md';
 
 export interface ProjectMeta {
@@ -19,6 +19,8 @@ export interface ProjectMeta {
   year: string;
   size: CardSize;
   cover: CoverKind;
+  /** For 'collage' covers: phone screenshots laid over the first gallery image. */
+  phones?: string[];
   stack: string[];
   live?: string;
   repos: { label: string; url: string }[];
@@ -46,7 +48,8 @@ export const PROJECTS: ProjectMeta[] = [
     title: 'MoMo MIRA',
     year: '2026',
     size: 'xl',
-    cover: 'momo',
+    cover: 'collage',
+    phones: ['/images/momo-confirm-police.jpg', '/images/momo-cooling.jpg'],
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'Gemini API', 'Supabase', 'Vitest', 'Docker'],
     live: 'https://momo-mira-copilot.vercel.app',
     repos: [{ label: 'GitHub', url: 'https://github.com/xuansinh4567-web/-momo-mira-copilot' }],
@@ -79,14 +82,19 @@ export const PROJECTS: ProjectMeta[] = [
     title: 'GoWithBae',
     year: '2026',
     size: 'md',
-    cover: 'image',
+    cover: 'collage',
+    phones: ['/images/gowithbae-mobile.jpg'],
     stack: ['Java 21', 'Spring Boot 4.1', 'OpenAPI 3.0', 'PostgreSQL (Supabase)', 'Flyway', 'React 19 + TS', 'Render + Vercel'],
     live: 'https://gowithbae.vercel.app',
     repos: [
       { label: 'Backend', url: 'https://github.com/michaeltran8386/gowithbae-be' },
       { label: 'Frontend', url: 'https://github.com/michaeltran8386/gowithbae-fe' },
     ],
-    gallery: [{ src: '/images/gowithbae-discover.jpg' }],
+    gallery: [
+      { src: '/images/gowithbae-home.jpg' },
+      { src: '/images/gowithbae-mobile.jpg', portrait: true },
+      { src: '/images/gowithbae-trending.jpg' },
+    ],
   },
   {
     slug: 'dev-tech-radar',
@@ -355,7 +363,11 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioContent> = {
           { value: '41', label: 'PostgreSQL tables via Flyway' },
           { value: '35', label: 'Functional requirements in the contract' },
         ],
-        captions: ['Multi-criteria venue discovery by mood, area, budget and trending ideas.'],
+        captions: [
+          'Home: “The perfect date, all it takes is GoWithBae”, with search and themed categories.',
+          'Mobile layout with bottom navigation, built for planning on the go.',
+          'Trending venues with price, area and tags, plus the “Let GoWithBae decide” matcher.',
+        ],
         story: [
           {
             heading: 'The problem',
@@ -676,7 +688,11 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioContent> = {
           { value: '41', label: 'Bảng PostgreSQL qua Flyway' },
           { value: '35', label: 'Yêu cầu chức năng trong contract' },
         ],
-        captions: ['Tìm địa điểm theo nhiều tiêu chí: không khí, khu vực, ngân sách và xu hướng.'],
+        captions: [
+          'Trang chủ: “Buổi hẹn hoàn hảo chỉ cần GoWithBae”, kèm tìm kiếm và gợi ý theo chủ đề.',
+          'Giao diện mobile với thanh điều hướng dưới, tiện lên kế hoạch mọi lúc.',
+          'Địa điểm đang hot kèm giá, khu vực, nhãn và tính năng “Để GoWithBae quyết giúp”.',
+        ],
         story: [
           {
             heading: 'Bài toán',

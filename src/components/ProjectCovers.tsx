@@ -1,16 +1,15 @@
 import type { ProjectMeta } from '../data/portfolio';
 
-/** Collage for MoMo MIRA: landing page with two phone screens on top. */
-export function MomoCover() {
+/** Desktop screenshot with one or two phone screens laid over it. */
+export function CollageCover({ bg, phones }: { bg: string; phones: string[] }) {
   return (
-    <div className="cover-momo">
-      <img className="momo-bg" src="/images/momo-landing.jpg" alt="" loading="lazy" />
-      <div className="phone phone-a">
-        <img src="/images/momo-confirm-police.jpg" alt="" loading="lazy" />
-      </div>
-      <div className="phone phone-b">
-        <img src="/images/momo-cooling.jpg" alt="" loading="lazy" />
-      </div>
+    <div className={`cover-collage phones-${phones.length}`}>
+      <img className="collage-bg" src={bg} alt="" loading="lazy" />
+      {phones.map((src, i) => (
+        <div key={src} className={`phone ${i === 0 ? 'phone-a' : 'phone-b'}`}>
+          <img src={src} alt="" loading="lazy" />
+        </div>
+      ))}
     </div>
   );
 }
@@ -53,9 +52,9 @@ export function RadarCover({ large = false }: { large?: boolean }) {
 }
 
 export function ProjectCover({ project }: { project: ProjectMeta }) {
-  if (project.cover === 'momo') return <MomoCover />;
-  if (project.cover === 'radar') return <RadarCover />;
   const first = project.gallery[0];
+  if (project.cover === 'collage' && first) return <CollageCover bg={first.src} phones={project.phones ?? []} />;
+  if (project.cover === 'radar') return <RadarCover />;
   return (
     <div className="cover-image">
       {first && <img src={first.src} alt="" loading="lazy" />}
